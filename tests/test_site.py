@@ -18,9 +18,17 @@ sys.path.insert(0, str(ROOT / "vendor"))
 from scripts import build_site as site  # noqa: E402
 from ipe_web_kit import geo, languages, sitemap  # noqa: E402
 
-TODAY = "2026-12-25"
+# 콘텐츠에 적힌 날짜에서 나온다 — 어느 날 돌려도 같은 결과.
+TODAY = site.SITE["lastmod"]
 FILES = site.expected_files({"today": TODAY})
 TEXT = {p: b.decode("utf-8") for p, b in FILES.items()}
+
+# 사이트가 실제로 나가는 외부 호스트 — 이 목록 밖으로 나가면 실패.
+EXTERNAL_HOSTS = {"ipe.rest", "bloomcall.ipe.rest"}
+# 번역이 en 과 똑같아도 되는 고유명사·브랜드 (언어별 미번역 검출 예외).
+UNTRANSLATED_OK = {"name", "subname", "appTitle"}
+# 언어에 따라 철자가 정당하게 같은 낱말 — 미번역이 아니다.
+SHARED_WORDS = {("fr", "journal"), ("de", "journal")}
 
 
 class Page(HTMLParser):
@@ -97,6 +105,17 @@ class ContentTests(unittest.TestCase):
                     self.assertNotIn("Squid", html)
                     self.assertNotIn("Red Light", html)
 
+    def test_jsonld_has_no_rating_or_offer(self):
+        for lang in languages.SUPPORTED:
+            with self.subTest(lang=lang):
+                graph = json.loads(
+                    TEXT[page_path(lang)].split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+                )["@graph"]
+                for node in graph:
+                    self.assertNotIn("aggregateRating", node)
+                    self.assertNotIn("offers", node)
+                    self.assertNotIn("numberOfPlayers", node)
+
     def test_forbidden_terms_absent_everywhere(self):
         joined = "\n".join(TEXT.values())
         for banned in ("Squid Game", "Red Light Green Light", "오징어 게임"):
@@ -116,6 +135,34 @@ class ContentTests(unittest.TestCase):
                 html = TEXT[page_path(lang, section)]
                 with self.subTest(lang=lang, section=section):
                     self.assertIn(f"<h1>{site.esc(site.COPY[lang][key])}</h1>", html)
+
+    def test_home_shows_app_text(self):
+        for lang in languages.SUPPORTED:
+            with self.subTest(lang=lang):
+                self.assertIn(site.esc(site.COPY[lang]["appText"]), TEXT[page_path(lang)])
+
+    def test_no_language_reuses_english_text(self):
+        keys = [k for k in site.COPY["en"] if k not in UNTRANSLATED_OK]
+        for lang in languages.SUPPORTED:
+            if lang == "en":
+                continue
+            for key in keys:
+                if (lang, key) in SHARED_WORDS:
+                    continue
+                en, other = site.COPY["en"][key], site.COPY[lang][key]
+                if isinstance(en, list):
+                    for i, (a, b) in enumerate(zip(en, other)):
+                        with self.subTest(lang=lang, key=key, i=i):
+                            self.assertNotEqual(a, b, f"{lang}.{key}[{i}] is identical to en")
+                else:
+                    with self.subTest(lang=lang, key=key):
+                        self.assertNotEqual(en, other, f"{lang}.{key} is identical to en")
+
+    def test_built_for_another_date(self):
+        other = site.expected_files({"today": "2027-01-15"})
+        self.assertEqual(set(other), set(FILES))
+        self.assertIn("2027-01-15", other["sitemap.xml"].decode("utf-8"))
+        self.assertIn(TODAY, FILES["sitemap.xml"].decode("utf-8"))
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -171,6 +218,30 @@ class DiscoveryTests(unittest.TestCase):
         page = Page("404.html")
         self.assertEqual(len(page.find("meta", name="robots", content="noindex,follow")), 1)
 
+    def test_policy_links_use_existing_language_urls(self):
+        for lang in languages.SUPPORTED:
+            privacy = Page(page_path(lang, "privacy/"))
+            terms = Page(page_path(lang, "terms/"))
+            with self.subTest(lang=lang):
+                self.assertIn({"href": site.privacy_shared(lang)}, privacy.find("a"))
+                self.assertIn({"href": site.terms_shared(lang)}, terms.find("a"))
+                # 공통 약관은 언어별 경로만 있다(https://ipe.rest/legal/ 는 404).
+                self.assertNotIn("https://ipe.rest/legal/", TEXT[page_path(lang, "terms/")])
+                self.assertNotIn("https://ipe.rest/privacy/", TEXT[page_path(lang, "privacy/")])
+
+    def test_external_links_are_allowlisted(self):
+        for path, text in TEXT.items():
+            if not path.endswith((".html", ".txt", ".xml")):
+                continue
+            for attr in re.findall(r'(?:href|src|loc)="(https?://[^"]+)"', text):
+                host = urlsplit(attr).netloc
+                with self.subTest(path=path, url=attr):
+                    self.assertIn(host, EXTERNAL_HOSTS)
+
+    def test_no_python_files_in_site(self):
+        for path in FILES:
+            self.assertFalse(path.endswith(".py"), path)
+
 
 class GeoCheckTests(unittest.TestCase):
     def test_built_site_passes_geocheck(self):
@@ -192,6 +263,35 @@ class GeoCheckTests(unittest.TestCase):
             r = subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py"), "--check", "--out", tmp],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_stale_output_fails_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for path, data in FILES.items():
+                out = Path(tmp) / path
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(data)
+            # 오래된 산출물을 흉내 낸다 — 바이트 하나만 바꿔도 --check 는 실패해야 한다.
+            (Path(tmp) / "sitemap.xml").write_bytes(b"stale")
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py"), "--check", "--out", tmp],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
+
+class SafetyTests(unittest.TestCase):
+    def test_out_refuses_dangerous_paths(self):
+        for bad in (str(ROOT), str(Path.home()), "/"):
+            with self.subTest(path=bad):
+                with self.assertRaises(SystemExit):
+                    site.safe_out_dir(bad)
+
+    def test_out_refuses_outside_repo_and_tmp(self):
+        with self.assertRaises(SystemExit):
+            site.safe_out_dir("/opt/ipe-not-a-build-dir")
+
+    def test_out_allows_temp_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "site"
+            self.assertEqual(site.safe_out_dir(str(target)), target.resolve())
 
 
 class LayoutTests(unittest.TestCase):

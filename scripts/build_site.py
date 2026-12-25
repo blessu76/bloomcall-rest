@@ -30,7 +30,7 @@ TERMS_SHARED_DEFAULT = "https://ipe.rest/en/legal/terms/"
 COPY = json.loads((ROOT / "content/copy.json").read_text(encoding="utf-8"))
 SITE = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 GEO = geo.load(ROOT / "geo.json")
-SECTIONS = ("", "play/", "journal/", "privacy/", "terms/")
+SECTIONS = ("", "play/", "journal/")
 SOON = "soon"
 
 
@@ -115,22 +115,6 @@ def render_detail(lang, section, copy):
   <p class="empty">{esc(copy["journalEmpty"])}</p>
   {back}
 </section>"""
-    if section == "privacy/":
-        return f"""<section class="page wrap">
-  <h1>{esc(copy["privacy"])}</h1>
-  <p class="intro">{esc(copy["privacyIntro"])}</p>
-  <section class="page-section"><p>{esc(copy["privacyBody"])}</p></section>
-  <section class="page-section"><a href="{privacy_shared(lang)}">{esc(copy["policyShared"])}</a></section>
-  {back}
-</section>"""
-    if section == "terms/":
-        return f"""<section class="page wrap">
-  <h1>{esc(copy["terms"])}</h1>
-  <p class="intro">{esc(copy["termsIntro"])}</p>
-  <section class="page-section"><p>{esc(copy["termsBody"])}</p></section>
-  <section class="page-section"><a href="{terms_shared(lang)}">{esc(copy["policySharedTerms"])}</a></section>
-  {back}
-</section>"""
     return f'<section class="page wrap"><h1>{esc(copy["missing"])}</h1>{back}</section>'
 
 
@@ -143,13 +127,11 @@ def render_page(lang, section, stylesheets, scripts, artwork):
         "": f'{brand} — {copy["tagline"]}',
         "play/": f'{copy["how"]} — {brand}',
         "journal/": f'{copy["journal"]} — {brand}',
-        "privacy/": f'{copy["privacy"]} — {brand}',
-        "terms/": f'{copy["terms"]} — {brand}',
         "404.html": f'404 — {brand}',
     }[section]
     desc = {
         "": copy["description"], "play/": copy["playIntro"], "journal/": copy["journalIntro"],
-        "privacy/": copy["privacyIntro"], "terms/": copy["termsIntro"], "404.html": copy["missing"],
+        "404.html": copy["missing"],
     }[section]
     description = esc(seo.meta_desc(desc))
     url = BASE + route(lang, section)
@@ -196,7 +178,7 @@ def render_page(lang, section, stylesheets, scripts, artwork):
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-links"><a href="{route(lang, 'terms/')}">{esc(copy["terms"])}</a><a href="{route(lang, 'privacy/')}">{esc(copy["privacy"])}</a></div>
+    <div class="footer-links"><a href="{terms_shared(lang)}">{esc(copy["terms"])}</a><a href="{privacy_shared(lang)}">{esc(copy["privacy"])}</a></div>
     {ui.studio_line(label="", year=2026)}
   </div>
 </footer>

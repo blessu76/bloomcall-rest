@@ -31,13 +31,7 @@
     "soon": "Coming soon",
     "appTitle": "Getting the game",
     "appText": "The game is free all the way through version 1.0, with no ads and no purchases. The iOS and Android app is being prepared, so there is no store link yet and the game cannot be played in the browser.",
-    "missing": "This page could not be found.",
-    "privacyIntro": "This page explains, in short, how the Bloom Call website handles data. The full shared ipe studio policy below applies.",
-    "termsIntro": "This page is a short summary of the terms for using the Bloom Call website. The full shared ipe studio terms below apply.",
-    "policyShared": "Read the full shared policy",
-    "policySharedTerms": "Read the full shared terms",
-    "privacyBody": "The website shows game information only. It has no accounts, no sign-in, and no comments. The game is free all the way through version 1.0, with no ads and no purchases. The website does not ask for personal data and does not sell it. Your language choice is saved only in this browser. GitHub Pages, which serves this site, may record the IP address you connect from for security.",
-    "termsBody": "Play and read this website at your own risk. The game is still being prepared, so features and text may change. Do not misuse the website or try to break it."
+    "missing": "This page could not be found."
   },
   "ko": {
     "name": "무궁화 술래놀이",
@@ -71,13 +65,7 @@
     "soon": "준비 중",
     "appTitle": "게임 받기",
     "appText": "게임은 1.0 에서 광고와 구매 없이 끝까지 무료입니다. iOS·Android 앱을 준비하고 있어 아직 스토어 링크가 없고, 브라우저에서는 플레이할 수 없습니다.",
-    "missing": "페이지를 찾을 수 없어요.",
-    "privacyIntro": "이 페이지는 무궁화 술래놀이 웹사이트가 데이터를 어떻게 다루는지 짧게 알려 드립니다. 아래의 ipe studio 공통 방침이 그대로 적용됩니다.",
-    "termsIntro": "이 페이지는 무궁화 술래놀이 웹사이트 이용 약관을 짧게 요약한 것입니다. 아래의 ipe studio 공통 약관이 그대로 적용됩니다.",
-    "policyShared": "공통 방침 전문 보기",
-    "policySharedTerms": "공통 약관 전문 보기",
-    "privacyBody": "이 웹사이트는 게임 소개만 보여 줍니다. 계정도 로그인도 댓글도 없습니다. 게임은 1.0 에서 광고와 구매 없이 끝까지 무료입니다. 웹사이트는 개인정보를 요구하지 않고 팔지도 않습니다. 고른 언어는 이 브라우저에만 저장됩니다. 이 사이트를 올려 둔 GitHub Pages 는 보안을 위해 접속 IP 를 기록할 수 있습니다.",
-    "termsBody": "이 웹사이트는 이용자의 책임 아래 읽고 즐기세요. 게임을 아직 준비하고 있어 기능과 문구가 바뀔 수 있습니다. 웹사이트를 오용하거나 망가뜨리려 하지 마세요."
+    "missing": "페이지를 찾을 수 없어요."
   },
   "ja": {
     "name": "Bloom Call",
@@ -111,13 +99,7 @@
     "soon": "準備中",
     "appTitle": "ゲームを入手する",
     "appText": "ゲームは1.0では広告も購入もなく最後まで無料です。iOS・Android アプリを準備中のため、まだストアのリンクはなく、ブラウザでは遊べません。",
-    "missing": "ページが見つかりませんでした。",
-    "privacyIntro": "このページでは、Bloom Call のウェブサイトがデータをどう扱うかを簡単に説明します。以下の ipe studio の共通ポリシーが適用されます。",
-    "termsIntro": "このページは Bloom Call のウェブサイトの利用規約を短くまとめたものです。以下の ipe studio の共通規約が適用されます。",
-    "policyShared": "共通ポリシーの全文を読む",
-    "policySharedTerms": "共通規約の全文を読む",
-    "privacyBody": "このウェブサイトはゲームの紹介のみを表示します。アカウントもログインもコメントもありません。ゲームは1.0では広告も購入もなく最後まで無料です。個人情報を求めず、販売もしません。選んだ言語はこのブラウザにだけ保存されます。このサイトを配信する GitHub Pages は、安全のため接続元の IP を記録することがあります。",
-    "termsBody": "このウェブサイトはご自身の責任で閲覧・利用してください。ゲームはまだ準備中で、機能や文章は変わる場合があります。ウェブサイトを悪用したり壊そうとしたりしないでください。"
+    "missing": "ページが見つかりませんでした。"
   },
   "zh-Hant": {
     "name": "Bloom Call",
@@ -151,13 +133,7 @@
     "soon": "準備中",
     "appTitle": "取得遊戲",
     "appText": "遊戲在 1.0 版從頭到尾免費，沒有廣告也沒有購買。iOS 與 Android 應用程式正在準備中，目前還沒有商店連結，也無法在瀏覽器裡遊玩。",
-    "missing": "找不到這個頁面。",
-    "privacyIntro": "本頁簡要說明 Bloom Call 網站如何處理資料。以下 ipe studio 的共通政策同樣適用。",
-    "termsIntro": "本頁簡要說明 Bloom Call 網站的使用條款。以下 ipe studio 的共用條款同樣適用。",
-    "policyShared": "閱讀共用政策全文",
-    "policySharedTerms": "閱讀共用條款全文",
-    "privacyBody": "本網站只顯示遊戲介紹，沒有帳號、沒有登入、也沒有留言。遊戲在 1.0 版從頭到尾免費，沒有廣告也沒有購買。網站不會索取個人資料，也不會販售。你選擇的語言只存在這個瀏覽器裡。提供本網站的 GitHub Pages 可能基於安全記錄你連線的 IP。",
-    "termsBody": "請自行承擔使用本網站的風險。遊戲仍在準備中，功能與文字可能變動。請勿濫用或試圖破壞本網站。"
+    "missing": "找不到這個頁面。"
   },
   "es": {
     "name": "Bloom Call",
@@ -191,13 +167,7 @@
     "soon": "Próximamente",
     "appTitle": "Conseguir el juego",
     "appText": "El juego es gratis de principio a fin en la versión 1.0, sin anuncios ni compras. La aplicación para iOS y Android está en preparación, así que aún no hay enlace a la tienda y no se puede jugar en el navegador.",
-    "missing": "No se encontró esta página.",
-    "privacyIntro": "Esta página explica, en breve, cómo trata los datos el sitio de Bloom Call. Se aplica la política común de ipe studio que figura abajo.",
-    "termsIntro": "Esta página resume brevemente los términos de uso del sitio de Bloom Call. Se aplican los términos comunes de ipe studio que figuran abajo.",
-    "policyShared": "Leer la política común completa",
-    "policySharedTerms": "Leer los términos comunes completos",
-    "privacyBody": "El sitio solo muestra información del juego. No tiene cuentas, ni inicio de sesión, ni comentarios. El juego es gratis de principio a fin en la versión 1.0, sin anuncios ni compras. El sitio no pide datos personales ni los vende. El idioma que elijas se guarda solo en este navegador. GitHub Pages, que aloja este sitio, puede registrar la dirección IP desde la que te conectas por seguridad.",
-    "termsBody": "Usa este sitio bajo tu propia responsabilidad. El juego aún se está preparando, así que las funciones y los textos pueden cambiar. No abuses del sitio ni intentes dañarlo."
+    "missing": "No se encontró esta página."
   },
   "pt-BR": {
     "name": "Bloom Call",
@@ -231,13 +201,7 @@
     "soon": "Em breve",
     "appTitle": "Baixar o jogo",
     "appText": "O jogo é grátis do começo ao fim na versão 1.0, sem anúncios e sem compras. O app para iOS e Android está em preparação, então ainda não há link da loja e não dá para jogar no navegador.",
-    "missing": "Não foi possível encontrar esta página.",
-    "privacyIntro": "Esta página explica, em resumo, como o site do Bloom Call trata os dados. A política comum da ipe studio abaixo se aplica.",
-    "termsIntro": "Esta página resume os termos de uso do site do Bloom Call. Os termos comuns da ipe studio abaixo se aplicam.",
-    "policyShared": "Ler a política comum completa",
-    "policySharedTerms": "Ler os termos comuns completos",
-    "privacyBody": "O site mostra apenas informações do jogo. Não tem contas, nem login, nem comentários. O jogo é grátis do começo ao fim na versão 1.0, sem anúncios e sem compras. O site não pede dados pessoais nem os vende. O idioma escolhido fica salvo só neste navegador. O GitHub Pages, que hospeda este site, pode registrar o IP de onde você se conecta por segurança.",
-    "termsBody": "Use este site por sua conta e risco. O jogo ainda está em preparação, então funções e textos podem mudar. Não abuse do site nem tente danificá-lo."
+    "missing": "Não foi possível encontrar esta página."
   },
   "fr": {
     "name": "Bloom Call",
@@ -271,13 +235,7 @@
     "soon": "Bientôt disponible",
     "appTitle": "Obtenir le jeu",
     "appText": "Le jeu est gratuit de bout en bout en version 1.0, sans publicité ni achat. L'application iOS et Android est en préparation : il n'y a pas encore de lien vers la boutique et le jeu ne se joue pas dans le navigateur.",
-    "missing": "Cette page est introuvable.",
-    "privacyIntro": "Cette page explique brièvement comment le site de Bloom Call traite les données. La politique commune d'ipe studio ci-dessous s'applique.",
-    "termsIntro": "Cette page résume les conditions d'utilisation du site de Bloom Call. Les conditions communes d'ipe studio ci-dessous s'appliquent.",
-    "policyShared": "Lire la politique commune complète",
-    "policySharedTerms": "Lire les conditions communes complètes",
-    "privacyBody": "Le site présente uniquement des informations sur le jeu. Il n'y a ni compte, ni connexion, ni commentaire. Le jeu est gratuit de bout en bout en version 1.0, sans publicité ni achat. Le site ne demande pas de données personnelles et ne les vend pas. La langue choisie est enregistrée seulement dans ce navigateur. GitHub Pages, qui héberge ce site, peut enregistrer l'adresse IP depuis laquelle tu te connectes, par sécurité.",
-    "termsBody": "Utilisez ce site à vos propres risques. Le jeu est encore en préparation, donc les fonctions et les textes peuvent changer. N'abusez pas du site et n'essayez pas de l'endommager."
+    "missing": "Cette page est introuvable."
   },
   "de": {
     "name": "Bloom Call",
@@ -311,13 +269,7 @@
     "soon": "Demnächst",
     "appTitle": "Das Spiel erhalten",
     "appText": "Das Spiel ist in Version 1.0 durchgehend kostenlos, ohne Werbung und ohne Käufe. Die App für iOS und Android wird vorbereitet, daher gibt es noch keinen Store-Link und das Spiel lässt sich nicht im Browser spielen.",
-    "missing": "Diese Seite wurde nicht gefunden.",
-    "privacyIntro": "Diese Seite erklärt kurz, wie die Bloom Call-Website mit Daten umgeht. Es gilt die unten stehende gemeinsame Richtlinie von ipe studio.",
-    "termsIntro": "Diese Seite fasst die Nutzungsbedingungen der Bloom Call-Website kurz zusammen. Es gelten die unten stehenden gemeinsamen Bedingungen von ipe studio.",
-    "policyShared": "Vollständige gemeinsame Richtlinie lesen",
-    "policySharedTerms": "Vollständige gemeinsame Bedingungen lesen",
-    "privacyBody": "Die Website zeigt nur Spielinformationen. Es gibt keine Konten, keine Anmeldung und keine Kommentare. Das Spiel ist in Version 1.0 durchgehend kostenlos, ohne Werbung und ohne Käufe. Die Website verlangt keine personenbezogenen Daten und verkauft sie nicht. Die gewählte Sprache wird nur in diesem Browser gespeichert. GitHub Pages, das diese Seite ausliefert, kann die IP-Adresse deiner Verbindung aus Sicherheitsgründen aufzeichnen.",
-    "termsBody": "Nutze diese Website auf eigenes Risiko. Das Spiel wird noch vorbereitet, daher können sich Funktionen und Texte ändern. Missbrauche die Website nicht und versuche nicht, sie zu beschädigen."
+    "missing": "Diese Seite wurde nicht gefunden."
   },
   "id": {
     "name": "Bloom Call",
@@ -351,13 +303,7 @@
     "soon": "Segera hadir",
     "appTitle": "Mendapatkan game",
     "appText": "Game ini gratis sepenuhnya di versi 1.0, tanpa iklan dan tanpa pembelian. Aplikasi iOS dan Android sedang disiapkan, jadi belum ada tautan toko dan game belum bisa dimainkan di peramban.",
-    "missing": "Halaman ini tidak dapat ditemukan.",
-    "privacyIntro": "Halaman ini menjelaskan secara singkat bagaimana situs Bloom Call menangani data. Kebijakan bersama ipe studio di bawah ini berlaku.",
-    "termsIntro": "Halaman ini merangkum ketentuan penggunaan situs Bloom Call. Ketentuan bersama ipe studio di bawah ini berlaku.",
-    "policyShared": "Baca kebijakan bersama selengkapnya",
-    "policySharedTerms": "Baca ketentuan bersama selengkapnya",
-    "privacyBody": "Situs ini hanya menampilkan informasi game. Tidak ada akun, tidak ada masuk, dan tidak ada komentar. Game ini gratis sepenuhnya di versi 1.0, tanpa iklan dan tanpa pembelian. Situs ini tidak meminta data pribadi dan tidak menjualnya. Bahasa yang kamu pilih disimpan hanya di peramban ini. GitHub Pages, yang menyajikan situs ini, dapat mencatat alamat IP koneksimu untuk keamanan.",
-    "termsBody": "Gunakan situs ini dengan risiko Anda sendiri. Game masih disiapkan, jadi fitur dan teks bisa berubah. Jangan menyalahgunakan atau merusak situs ini."
+    "missing": "Halaman ini tidak dapat ditemukan."
   },
   "th": {
     "name": "Bloom Call",
@@ -391,13 +337,7 @@
     "soon": "เร็ว ๆ นี้",
     "appTitle": "รับเกม",
     "appText": "เกมเล่นฟรีตลอดทั้งเกมในเวอร์ชัน 1.0 ไม่มีโฆษณาและไม่มีการซื้อ แอป iOS และ Android กำลังเตรียมอยู่ จึงยังไม่มีลิงก์ร้านค้าและเล่นในเบราว์เซอร์ไม่ได้",
-    "missing": "ไม่พบหน้านี้",
-    "privacyIntro": "หน้านี้อธิบายสั้น ๆ ว่าเว็บไซต์ Bloom Call จัดการข้อมูลอย่างไร นโยบายร่วมของ ipe studio ด้านล่างนี้มีผลใช้บังคับ",
-    "termsIntro": "หน้านี้สรุปข้อกำหนดการใช้เว็บไซต์ Bloom Call อย่างสั้น ข้อกำหนดร่วมของ ipe studio ด้านล่างนี้มีผลใช้บังคับ",
-    "policyShared": "อ่านนโยบายร่วมฉบับเต็ม",
-    "policySharedTerms": "อ่านข้อกำหนดร่วมฉบับเต็ม",
-    "privacyBody": "เว็บไซต์นี้แสดงเฉพาะข้อมูลเกม ไม่มีบัญชี ไม่มีเข้าสู่ระบบ และไม่มีความคิดเห็น เกมเล่นฟรีตลอดทั้งเกมในเวอร์ชัน 1.0 ไม่มีโฆษณาและไม่มีการซื้อ เว็บไซต์ไม่ขอข้อมูลส่วนตัวและไม่ขายข้อมูลนั้น ภาษาที่คุณเลือกจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น GitHub Pages ที่ให้บริการเว็บไซต์นี้อาจบันทึก IP ที่คุณเชื่อมต่อเพื่อความปลอดภัย",
-    "termsBody": "โปรดใช้เว็บไซต์นี้ด้วยความรับผิดชอบของคุณเอง เกมยังอยู่ระหว่างการเตรียมการ ฟังก์ชันและข้อความอาจเปลี่ยนแปลงได้ อย่าใช้ในทางที่ผิดหรือพยายามทำให้เสียหาย"
+    "missing": "ไม่พบหน้านี้"
   },
   "vi": {
     "name": "Bloom Call",
@@ -431,13 +371,7 @@
     "soon": "Sắp ra mắt",
     "appTitle": "Tải trò chơi",
     "appText": "Trò chơi miễn phí trọn vẹn ở phiên bản 1.0, không quảng cáo và không mua trong ứng dụng. Ứng dụng iOS và Android đang được chuẩn bị, nên chưa có liên kết cửa hàng và chưa chơi được trên trình duyệt.",
-    "missing": "Không tìm thấy trang này.",
-    "privacyIntro": "Trang này giải thích ngắn gọn cách trang web Bloom Call xử lý dữ liệu. Chính sách chung của ipe studio bên dưới được áp dụng.",
-    "termsIntro": "Trang này tóm tắt ngắn gọn điều khoản sử dụng trang web Bloom Call. Điều khoản chung của ipe studio bên dưới được áp dụng.",
-    "policyShared": "Đọc toàn văn chính sách chung",
-    "policySharedTerms": "Đọc toàn văn điều khoản chung",
-    "privacyBody": "Trang web chỉ hiển thị thông tin trò chơi. Không có tài khoản, không đăng nhập và không có bình luận. Trò chơi miễn phí trọn vẹn ở phiên bản 1.0, không quảng cáo và không mua trong ứng dụng. Trang web không yêu cầu dữ liệu cá nhân và không bán dữ liệu đó. Ngôn ngữ bạn chọn chỉ được lưu trong trình duyệt này. GitHub Pages, nơi phục vụ trang web này, có thể ghi lại địa chỉ IP bạn kết nối để bảo đảm an toàn.",
-    "termsBody": "Hãy dùng trang web này với trách nhiệm của bạn. Trò chơi vẫn đang được chuẩn bị nên tính năng và nội dung có thể thay đổi. Đừng lạm dụng hay cố phá hoại trang web."
+    "missing": "Không tìm thấy trang này."
   },
   "tr": {
     "name": "Bloom Call",
@@ -471,12 +405,6 @@
     "soon": "Yakında",
     "appTitle": "Oyunu edinme",
     "appText": "Oyun 1.0 sürümünde baştan sona ücretsizdir; reklam ve satın alma yoktur. iOS ve Android uygulaması hazırlanıyor; bu yüzden henüz mağaza bağlantısı yok ve oyun tarayıcıda oynanamıyor.",
-    "missing": "Bu sayfa bulunamadı.",
-    "privacyIntro": "Bu sayfa, Bloom Call sitesinin verileri nasıl işlediğini kısaca açıklar. Aşağıdaki ortak ipe studio politikası geçerlidir.",
-    "termsIntro": "Bu sayfa, Bloom Call sitesinin kullanım koşullarını kısaca özetler. Aşağıdaki ortak ipe studio koşulları geçerlidir.",
-    "policyShared": "Ortak politikanın tamamını oku",
-    "policySharedTerms": "Ortak koşulların tamamını oku",
-    "privacyBody": "Site yalnızca oyun bilgilerini gösterir. Hesap, giriş ve yorum yoktur. Oyun 1.0 sürümünde baştan sona ücretsizdir; reklam ve satın alma yoktur. Site kişisel veri istemez ve satmaz. Seçtiğin dil yalnızca bu tarayıcıda saklanır. Bu siteyi sunan GitHub Pages, güvenlik için bağlandığın IP adresini kaydedebilir.",
-    "termsBody": "Bu siteyi kendi sorumluluğunuzda kullanın. Oyun hâlâ hazırlanıyor, bu yüzden özellikler ve metinler değişebilir. Siteyi kötüye kullanmayın veya bozmaya çalışmayın."
+    "missing": "Bu sayfa bulunamadı."
   }
 }

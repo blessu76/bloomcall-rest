@@ -129,12 +129,25 @@ class ContentTests(unittest.TestCase):
                 for step in site.COPY[lang]["steps"]:
                     self.assertIn(f"<li>{site.esc(step)}</li>", html)
 
-    def test_journal_privacy_terms_present(self):
+    def test_journal_present(self):
         for lang in languages.SUPPORTED:
-            for section, key in (("journal/", "journal"), ("privacy/", "privacy"), ("terms/", "terms")):
-                html = TEXT[page_path(lang, section)]
-                with self.subTest(lang=lang, section=section):
-                    self.assertIn(f"<h1>{site.esc(site.COPY[lang][key])}</h1>", html)
+            html = TEXT[page_path(lang, "journal/")]
+            with self.subTest(lang=lang):
+                self.assertIn(f"<h1>{site.esc(site.COPY[lang]['journal'])}</h1>", html)
+
+    def test_no_privacy_or_terms_pages_in_build(self):
+        # 자체 처리방침·약관 페이지는 없다 — 공통 문서는 ipe.rest 에 있다.
+        for path in FILES:
+            with self.subTest(path=path):
+                self.assertIsNone(re.search(r"(^|/)(privacy|terms)/", path), path)
+
+    def test_copy_has_no_unused_policy_keys(self):
+        dropped = {"privacyIntro", "termsIntro", "policyShared", "policySharedTerms", "privacyBody", "termsBody"}
+        for lang, copy in site.COPY.items():
+            with self.subTest(lang=lang):
+                self.assertFalse(dropped & set(copy), dropped & set(copy))
+                self.assertIn("privacy", copy)
+                self.assertIn("terms", copy)
 
     def test_home_shows_app_text(self):
         for lang in languages.SUPPORTED:
@@ -273,6 +286,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(sitemap.check(sitemap.parse_urlset(TEXT["sitemap.xml"]), langs=list(languages.SUPPORTED)), [])
         self.assertEqual(TEXT["robots.txt"], geo.render_robots(conn))
         self.assertIn(f"Sitemap: {site.BASE}/sitemap.xml", TEXT["robots.txt"])
+        self.assertFalse(any(re.search(r"/(privacy|terms)/$", loc) for loc in locs))
         self.assertEqual(TEXT["CNAME"].strip(), site.DOMAIN)
         self.assertIn(f"{site.BASE}/play/", TEXT["llms.txt"])
 
@@ -280,16 +294,25 @@ class DiscoveryTests(unittest.TestCase):
         page = Page("404.html")
         self.assertEqual(len(page.find("meta", name="robots", content="noindex,follow")), 1)
 
-    def test_policy_links_use_existing_language_urls(self):
-        for lang in languages.SUPPORTED:
-            privacy = Page(page_path(lang, "privacy/"))
-            terms = Page(page_path(lang, "terms/"))
-            with self.subTest(lang=lang):
-                self.assertIn({"href": site.privacy_shared(lang)}, privacy.find("a"))
-                self.assertIn({"href": site.terms_shared(lang)}, terms.find("a"))
+    def test_footer_links_go_to_shared_documents(self):
+        # 12개 언어 모든 페이지(404 포함)의 바닥글이 공통 문서 두 주소로 간다.
+        pages = [(lang, page_path(lang, section)) for lang in languages.SUPPORTED for section in site.SECTIONS]
+        pages.append(("en", "404.html"))
+        for lang, path in pages:
+            with self.subTest(lang=lang, path=path):
+                links = Page(path).find("a")
+                self.assertIn({"href": site.terms_shared(lang)}, links)
+                self.assertIn({"href": site.privacy_shared(lang)}, links)
                 # 공통 약관은 언어별 경로만 있다(https://ipe.rest/legal/ 는 404).
-                self.assertNotIn("https://ipe.rest/legal/", TEXT[page_path(lang, "terms/")])
-                self.assertNotIn("https://ipe.rest/privacy/", TEXT[page_path(lang, "privacy/")])
+                self.assertNotIn("https://ipe.rest/legal/", TEXT[path])
+                self.assertNotIn("https://ipe.rest/privacy/", TEXT[path])
+
+    def test_no_internal_policy_links(self):
+        # 사이트 안 어디에도 자체 /privacy/·/terms/ 주소가 남지 않는다(절대·상대 모두).
+        pattern = re.compile(r'(?:bloomcall\.ipe\.rest|["\'])(?:/[a-z]{2}(?:-[A-Za-z]+)?)?/(?:privacy|terms)/')
+        for path, text in TEXT.items():
+            with self.subTest(path=path):
+                self.assertIsNone(pattern.search(text), path)
 
     def test_external_links_are_allowlisted(self):
         for path, text in TEXT.items():

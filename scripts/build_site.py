@@ -9,6 +9,7 @@ import hashlib
 import json
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,17 +19,27 @@ sys.path.insert(0, str(ROOT / "vendor"))
 
 from ipe_web_kit import geo, jsonld, langswitch, languages, llms, seo, sitemap, ui
 from ipe_web_kit.seo import esc
-from ipe_web_kit.version import AppVersion
 
 DOMAIN = (PUBLIC / "CNAME").read_text(encoding="utf-8").strip()
 BASE = "https://" + DOMAIN
-PRIVACY_SHARED = "https://ipe.rest/privacy/"
-TERMS_SHARED = "https://ipe.rest/legal/"
-APP_VERSION = AppVersion.parse("1.0.0")
+# 공통 문서는 언어별 경로만 있다(https://ipe.rest/legal/ 는 404).
+PRIVACY_SHARED = {"ko": "https://ipe.rest/ko/legal/privacy/"}
+PRIVACY_SHARED_DEFAULT = "https://ipe.rest/en/legal/privacy/"
+TERMS_SHARED = {"ko": "https://ipe.rest/ko/legal/terms/"}
+TERMS_SHARED_DEFAULT = "https://ipe.rest/en/legal/terms/"
 COPY = json.loads((ROOT / "content/copy.json").read_text(encoding="utf-8"))
+SITE = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 GEO = geo.load(ROOT / "geo.json")
 SECTIONS = ("", "play/", "journal/", "privacy/", "terms/")
 SOON = "soon"
+
+
+def privacy_shared(lang):
+    return PRIVACY_SHARED.get(lang, PRIVACY_SHARED_DEFAULT)
+
+
+def terms_shared(lang):
+    return TERMS_SHARED.get(lang, TERMS_SHARED_DEFAULT)
 
 
 def route(lang, section=""):
@@ -55,7 +66,7 @@ def game_data(lang, copy):
             image=BASE + "/assets/design/og.svg",
             publisher=seo.org_ref(),
             mobile=True,
-            extra={"inLanguage": lang, "genre": ["Casual", "Action"], "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1}},
+            extra={"inLanguage": lang, "genre": ["Casual", "Action"]},
         ),
     ))
 
@@ -77,6 +88,7 @@ def render_home(lang, copy):
       <a class="action" href="{route(lang, 'play/')}">{esc(copy["how"])}</a>
       <button type="button" disabled class="action store">{esc(copy["appTitle"])} <span>{esc(copy[SOON])}</span></button>
     </div>
+    <p class="app-note">{esc(copy["appText"])}</p>
   </div>
   <ul class="facts">{facts(copy)}</ul>
 </section>
@@ -108,7 +120,7 @@ def render_detail(lang, section, copy):
   <h1>{esc(copy["privacy"])}</h1>
   <p class="intro">{esc(copy["privacyIntro"])}</p>
   <section class="page-section"><p>{esc(copy["privacyBody"])}</p></section>
-  <section class="page-section"><a href="{PRIVACY_SHARED}">{esc(copy["policyShared"])}</a></section>
+  <section class="page-section"><a href="{privacy_shared(lang)}">{esc(copy["policyShared"])}</a></section>
   {back}
 </section>"""
     if section == "terms/":
@@ -116,7 +128,7 @@ def render_detail(lang, section, copy):
   <h1>{esc(copy["terms"])}</h1>
   <p class="intro">{esc(copy["termsIntro"])}</p>
   <section class="page-section"><p>{esc(copy["termsBody"])}</p></section>
-  <section class="page-section"><a href="{TERMS_SHARED}">{esc(copy["policySharedTerms"])}</a></section>
+  <section class="page-section"><a href="{terms_shared(lang)}">{esc(copy["policySharedTerms"])}</a></section>
   {back}
 </section>"""
     return f'<section class="page wrap"><h1>{esc(copy["missing"])}</h1>{back}</section>'
@@ -185,7 +197,7 @@ def render_page(lang, section, stylesheets, scripts, artwork):
 <footer class="footer">
   <div class="wrap">
     <div class="footer-links"><a href="{route(lang, 'terms/')}">{esc(copy["terms"])}</a><a href="{route(lang, 'privacy/')}">{esc(copy["privacy"])}</a></div>
-    {ui.studio_line(label="", year=2026, version=APP_VERSION)}
+    {ui.studio_line(label="", year=2026)}
   </div>
 </footer>
 </body>
@@ -223,8 +235,8 @@ def llms_txt(pages):
             ["Game overview", BASE + "/"],
             ["How to play", BASE + "/play/"],
             ["Journal", BASE + "/journal/"],
-            ["Privacy policy", PRIVACY_SHARED],
-            ["Terms of use", TERMS_SHARED],
+            ["Privacy policy", PRIVACY_SHARED_DEFAULT],
+            ["Terms of use", TERMS_SHARED_DEFAULT],
         ],
     }
     return llms.build(cfg, posts=[])
@@ -259,21 +271,41 @@ def expected_files(pages):
     return {path: text.encode("utf-8") if isinstance(text, str) else text for path, text in files.items()}
 
 
+def safe_out_dir(raw):
+    """--out 안전 관문: 레포 루트·홈·파일시스템 루트·시스템 임시 폴더 밖이면 rmtree 대상으로 쓰지 않는다.
+
+    돌려주는 값은 확인된 절대 경로이고, 위험하면 SystemExit 로 멈춘다(레포 밖 경로에서 relative_to 로 죽지 않게).
+    """
+    target = Path(raw)
+    target = (ROOT / target).resolve() if not target.is_absolute() else target.resolve()
+    home = Path.home().resolve()
+    tmp = Path(tempfile.gettempdir()).resolve()
+    root = ROOT.resolve()
+    if target == root or target == home or target == Path(target.anchor) or target == tmp:
+        raise SystemExit("--out refused (dangerous path): %s" % target)
+    tmp_roots = {tmp, Path("/tmp").resolve()}
+    inside_root = root in target.parents
+    inside_tmp = any(t in target.parents for t in tmp_roots)
+    if not (inside_root or inside_tmp):
+        raise SystemExit("--out must be inside the repo or the system temp dir: %s" % target)
+    return target
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--out", default=str(OUT), help="output dir (default _site)")
+    parser.add_argument("--today", default=None,
+                        help="override sitemap lastmod (YYYY-MM-DD); default comes from content/site.json")
     args = parser.parse_args()
-    import datetime as dt
-    today = dt.datetime.now(seo.KST).date().isoformat()
+    today = args.today or SITE["lastmod"]
     pages = {"today": today}
     files = expected_files(pages)
-    target = Path(args.out)
+    target = safe_out_dir(args.out)
     if args.check:
-        root = target if target.is_absolute() else ROOT / target
-        actual = {f.relative_to(root).as_posix() for f in root.rglob("*") if f.is_file()}
+        actual = {f.relative_to(target).as_posix() for f in target.rglob("*") if f.is_file()}
         stale = sorted(set(files) ^ actual)
-        stale.extend(p for p in sorted(set(files) & actual) if (root / p).read_bytes() != files[p])
+        stale.extend(p for p in sorted(set(files) & actual) if (target / p).read_bytes() != files[p])
         if stale:
             print("Stale output. Run python3 scripts/build_site.py:", *stale, sep="\n", file=sys.stderr)
             return 1
@@ -285,7 +317,8 @@ def main():
         output = target / path
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(data)
-    print(f"Built {len(files)} files in {target.relative_to(ROOT) if target.is_absolute() else target}/")
+    shown = target.relative_to(ROOT) if ROOT.resolve() in target.parents else target
+    print(f"Built {len(files)} files in {shown}/")
     return 0
 
 

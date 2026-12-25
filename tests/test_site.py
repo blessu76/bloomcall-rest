@@ -51,6 +51,34 @@ def page_path(lang, section=""):
     return site.route(lang, section).lstrip("/") + "index.html"
 
 
+class _LinkTextParser(HTMLParser):
+    # 각 <a> 의 href 와 안쪽 글자를 짝지어 모은다(링크 이름표 확인용).
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self._href = None
+        self._text = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.links.append({"href": self._href, "text": "".join(self._text).strip()})
+            self._href = None
+
+
+def _labeled_links(path):
+    return _LinkTextParser(TEXT[path]).links
+
+
 class KitTests(unittest.TestCase):
     def test_locked_web_kit(self):
         pkg = ROOT / "vendor/ipe_web_kit"
@@ -294,22 +322,52 @@ class DiscoveryTests(unittest.TestCase):
         page = Page("404.html")
         self.assertEqual(len(page.find("meta", name="robots", content="noindex,follow")), 1)
 
+    # 공통 문서의 기대 주소를 시험에 직접 적는다(함수에서 가져오지 않는다).
+    # 한국어 → 한국어 문서, 그 밖의 언어와 404 → 영어 문서.
+    SHARED_TERMS_KO = "https://ipe.rest/ko/legal/terms/"
+    SHARED_PRIVACY_KO = "https://ipe.rest/ko/legal/privacy/"
+    SHARED_TERMS_EN = "https://ipe.rest/en/legal/terms/"
+    SHARED_PRIVACY_EN = "https://ipe.rest/en/legal/privacy/"
+
     def test_footer_links_go_to_shared_documents(self):
         # 12개 언어 모든 페이지(404 포함)의 바닥글이 공통 문서 두 주소로 간다.
         pages = [(lang, page_path(lang, section)) for lang in languages.SUPPORTED for section in site.SECTIONS]
         pages.append(("en", "404.html"))
         for lang, path in pages:
             with self.subTest(lang=lang, path=path):
+                # 한국어 페이지만 한국어 문서, 그 밖의 언어와 404 는 영어 문서로 간다.
+                ko = lang == "ko"
+                terms_href = self.SHARED_TERMS_KO if ko else self.SHARED_TERMS_EN
+                privacy_href = self.SHARED_PRIVACY_KO if ko else self.SHARED_PRIVACY_EN
+                # 링크의 이름표(그 언어의 「약관」「처리방침」 문구)와 주소의 짝을 함께 확인한다.
                 links = Page(path).find("a")
-                self.assertIn({"href": site.terms_shared(lang)}, links)
-                self.assertIn({"href": site.privacy_shared(lang)}, links)
+                self.assertIn({"href": terms_href, "text": site.COPY[lang]["terms"]}, _labeled_links(path))
+                self.assertIn({"href": privacy_href, "text": site.COPY[lang]["privacy"]}, _labeled_links(path))
                 # 공통 약관은 언어별 경로만 있다(https://ipe.rest/legal/ 는 404).
                 self.assertNotIn("https://ipe.rest/legal/", TEXT[path])
                 self.assertNotIn("https://ipe.rest/privacy/", TEXT[path])
 
     def test_no_internal_policy_links(self):
-        # 사이트 안 어디에도 자체 /privacy/·/terms/ 주소가 남지 않는다(절대·상대 모두).
-        pattern = re.compile(r'(?:bloomcall\.ipe\.rest|["\'])(?:/[a-z]{2}(?:-[A-Za-z]+)?)?/(?:privacy|terms)/')
+        # 사이트 안 어디에도 자체 /privacy/·/terms/ 주소가 남지 않는다.
+        # 절대(https://bloomcall.ipe.rest/privacy/)·상대(../privacy/, privacy/, ./terms/) 모두 잡는다.
+        # ipe.rest 공통 문서(/ko|en/legal/...)는 허용한다.
+        forbidden = re.compile(r'(?:^|/)\.?\.?/?(?:privacy|terms)/$')
+        for path, text in TEXT.items():
+            hrefs = re.findall(r'(?:href|src|loc)="([^"]+)"', text)
+            for url in hrefs:
+                parsed = urlsplit(url)
+                # ipe.rest 공통 문서는 이 사이트가 아니라 공통 자원이므로 통과.
+                if parsed.netloc == "ipe.rest" and parsed.path.startswith("/legal/"):
+                    continue
+                if parsed.netloc == "ipe.rest":
+                    continue
+                with self.subTest(path=path, url=url):
+                    self.assertIsNone(
+                        forbidden.search(parsed.path) or forbidden.search(parsed.path + "/"),
+                        f"{path}: 자체 정책 링크 {url}",
+                    )
+        # 남은 자체 호스트 절대 주소(경로가 /privacy/·/terms/)도 막는다.
+        pattern = re.compile(r'bloomcall\.ipe\.rest(?:/[a-z]{2})?/(?:privacy|terms)/')
         for path, text in TEXT.items():
             with self.subTest(path=path):
                 self.assertIsNone(pattern.search(text), path)

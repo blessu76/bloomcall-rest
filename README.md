@@ -11,7 +11,7 @@
 5. **push 한다.** `main` 에 올리면 워크플로가 `check`(킷·빌드·geo 검사·시험)를 통과한 뒤 배포합니다.
 6. **HTTPS 를 켠다.** 인증서가 준비되면 Settings → Pages → **Enforce HTTPS** 를 켭니다.
 
-배포 뒤 확인: `https://bloomcall.ipe.rest/`, `/en/…`·`/ko/…` 12개 언어, `/sitemap.xml`, `/robots.txt`, `/404.html`.
+배포 뒤 확인: `https://bloomcall.ipe.rest/`(영어 기본), `/ko/…`·`/ja/…` 등 12개 언어, `/sitemap.xml`, `/robots.txt`, `/404.html`.
 
 ## 로컬 빌드와 검사
 

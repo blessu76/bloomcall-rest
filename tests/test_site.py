@@ -165,6 +165,68 @@ class ContentTests(unittest.TestCase):
         self.assertIn(TODAY, FILES["sitemap.xml"].decode("utf-8"))
 
 
+# 지난 문구 교정에서 새로 생긴 잘못된 표현 — 다시 나오지 않게 막는다.
+BANNED_PHRASES = (
+    "안팝", "되푸리", "글자 띄로", "외칭",            # ko 오타
+    "can not",                                        # en
+    "พี่เลี้ยง", "หน้าจ้าง",                            # th (보모·오타)
+    "gehen zur Bank", "van al banco",                # de/es 벤치→은행
+    "vão para o banco", "banka gider",               # pt-BR/tr 벤치→은행
+    "recomeça a mesma rodada do 0.",                 # pt-BR 거리 없이
+    "dreht sich um und ruft",                        # de 등 돌리기=돌아보기
+    "arkasını döner ve", "arkasını döner ve Korece",  # tr 등 돌리기=돌아보기
+)
+# 0.42초 앞에 '약'에 해당하는 말이 있어야 하는 낱말 — 언어별로 하나.
+APPROX = (
+    "about", "약", "約", "约", "unos", "cerca de", "environ", "etwa",
+    "sekitar", "ราว", "khoảng", "yaklaşık",
+)
+
+
+class CopyRegressionTests(unittest.TestCase):
+    def test_banned_phrases_absent_in_copy(self):
+        for lang, copy in site.COPY.items():
+            for key, value in copy.items():
+                values = value if isinstance(value, list) else [value]
+                for text in values:
+                    for bad in BANNED_PHRASES:
+                        with self.subTest(lang=lang, key=key, phrase=bad):
+                            self.assertNotIn(bad, text)
+
+    def test_banned_phrases_absent_in_built_site(self):
+        joined = "\n".join(TEXT.values())
+        for bad in BANNED_PHRASES:
+            with self.subTest(phrase=bad):
+                self.assertNotIn(bad, joined)
+
+    def _wobble_sentences(self, lang):
+        copy = site.COPY[lang]
+        for key in ("description", "steps"):
+            value = copy[key]
+            values = value if isinstance(value, list) else [value]
+            for text in values:
+                if "0.42" in text or "0,42" in text:
+                    yield key, text
+
+    def test_wobble_seconds_are_approximate_in_every_language(self):
+        for lang in languages.SUPPORTED:
+            for key, text in self._wobble_sentences(lang):
+                with self.subTest(lang=lang, key=key):
+                    head, _, _ = text.partition("0.42" if "0.42" in text else "0,42")
+                    self.assertTrue(
+                        any(word in head[-24:] for word in APPROX),
+                        f"{lang}.{key}: 0.42 앞에 '약' 표현이 없습니다 — {text[-40:]}",
+                    )
+
+    def test_thai_uses_hide_and_seek_tagger_not_nanny(self):
+        joined = "\n".join(
+            v if isinstance(v, str) else "\n".join(v)
+            for v in site.COPY["th"].values()
+        )
+        self.assertNotIn("พี่เลี้ยง", joined)
+        self.assertIn("คน", joined)
+
+
 class DiscoveryTests(unittest.TestCase):
     def test_links_alternates_and_cache_busting(self):
         for lang in languages.SUPPORTED:

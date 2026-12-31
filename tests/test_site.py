@@ -21,7 +21,7 @@ from ipe_web_kit import geo, languages, sitemap  # noqa: E402
 # 콘텐츠에 적힌 날짜에서 나온다 — 어느 날 돌려도 같은 결과.
 TODAY = site.SITE["lastmod"]
 FILES = site.expected_files({"today": TODAY})
-TEXT = {p: b.decode("utf-8") for p, b in FILES.items()}
+TEXT = {p: b.decode("utf-8") for p, b in FILES.items() if not p.endswith((".png", ".ico"))}
 
 # 사이트가 실제로 나가는 외부 호스트 — 이 목록 밖으로 나가면 실패.
 EXTERNAL_HOSTS = {"ipe.rest", "bloomcall.ipe.rest"}
@@ -29,6 +29,58 @@ EXTERNAL_HOSTS = {"ipe.rest", "bloomcall.ipe.rest"}
 UNTRANSLATED_OK = {"name", "subname", "appTitle"}
 # 언어에 따라 철자가 정당하게 같은 낱말 — 미번역이 아니다.
 SHARED_WORDS = {("fr", "journal"), ("de", "journal")}
+# 원작·플랫폼 이름 — 대소문자 구분 없이 사이트·copy.json 어디에도 나오면 실패.
+FORBIDDEN_TERMS = (
+    "오징어게임", "오징어 게임",       # ko
+    "イカゲーム",                      # ja
+    "魷魚遊戲",                        # zh-Hant
+    "calamar",                        # es / pt-BR
+    "Round 6",                        # en
+    "TestFlight",                     # 배포 채널명
+    "Squid Game", "Red Light Green Light", "Squid", "Red Light",  # 기존
+)
+# 원작 이름의 언어별 표기 — 해당 언어 본문·copy.json 에만 있으면 실패.
+# (fr·de·id·th·vi·tr 은 원작을 가리키는 자체 제목을 절대 쓰지 않는다.)
+FORBIDDEN_TERMS_BY_LANG = {
+    "fr": ("Le Jeu du calmar", "Jeu du calmar", "jeu du calmar"),
+    "de": ("Tintenfischspiel", "Tintenfisch-Spiel"),
+    "id": ("Permainan Cumi", "permainan cumi"),
+    "th": ("สควิดเกม", "สควิด เกม"),
+    "vi": ("Trò chơi con mực", "trò chơi con mực"),
+    "tr": ("Kalamar Oyunu", "kalamar oyunu"),
+}
+# 「사람이 녹음한 실제 음성」처럼 읽히는 표현 — 지금 목소리는 합성 음성이라 사실과 다르다.
+# 다시 들어오면 실패(대소문자 무시). 뜻을 바꾸지 않고 표현만 합성 음성에 맞춘다.
+RECORDED_VOICE_PHRASES = (
+    "실제 음성", "실제 목소리", "사람 목소리", "녹음한 목소리", "육성",  # ko
+    "real voice", "real voices", "recorded voice", "human voice", "a real actor",  # en
+    "生の声", "実際の声", "収録した声", "録音した音声",  # ja
+    "真人配音", "真人語音", "錄製的",  # zh-Hant
+    "voz real", "voz humana", "voz gravada", "voz de verdad",  # es
+    "voz real", "voz humana", "voz gravada",  # pt-BR
+    "voix réelle", "voix réelles", "voix humaine", "voix enregistrée",  # fr
+    "echte stimme", "aufgenommene stimme", "menschliche stimme",  # de
+    "suara asli", "suara manusia", "suara rekaman",  # id
+    "เสียงจริง", "เสียงคนจริง", "เสียงบันทึก",  # th
+    "giọng thật", "giọng người thật", "giọng thu âm",  # vi
+    "gerçek ses", "insan sesi", "kaydedilmiş ses",  # tr
+)
+# 광고·구매 유무를 단정하는 표현 — 소개 글에는 쓰지 않는다.
+NO_ADS_FREE_CLAIMS = (
+    "광고 없", "광고가 없", "광고 없는", "구매 없", "구매가 없",  # ko
+    "no ads", "ad-free", "ad free", "no in-app purchases", "no purchases",  # en
+    "広告なし", "広告はありません", "課金なし",  # ja
+    "無廣告", "沒有廣告",  # zh-Hant
+    "sin anuncios", "sem anúncios", "sin publicidad",  # es / pt-BR
+    "sans publicité", "sans pub", "aucune publicité",  # fr
+    "werbefrei", "keine werbung", "ohne werbung",  # de
+    "tanpa iklan", "tanpa iklan",  # id
+    "ไม่มีโฆษณา", "ไม่มีค่าใช้จ่าย", "ไม่มีโฆษณาแฝง",  # th
+    "không quảng cáo", "không có quảng cáo",  # vi
+    "reklamsız", "reklam yok",  # tr
+)
+# 비한국어 본문에 한글이 섞이면 실패. 언어 이름 표기처럼 정당한 자리만 여기 적어 예외로 둔다.
+HANGEUL_IN_NON_KO_OK = set()  # {(lang, key)} — 지금은 없다.
 
 
 class Page(HTMLParser):
@@ -145,9 +197,22 @@ class ContentTests(unittest.TestCase):
                     self.assertNotIn("numberOfPlayers", node)
 
     def test_forbidden_terms_absent_everywhere(self):
-        joined = "\n".join(TEXT.values())
-        for banned in ("Squid Game", "Red Light Green Light", "오징어 게임"):
-            self.assertNotIn(banned, joined)
+        # 원작·플랫폼 이름이 어느 언어·어느 페이지에도 남지 않아야 한다.
+        joined = "\n".join(TEXT.values()).lower()
+        for banned in FORBIDDEN_TERMS:
+            with self.subTest(term=banned):
+                self.assertNotIn(banned.lower(), joined)
+
+    def test_forbidden_terms_absent_in_copy(self):
+        # 생성기 밖 원문(content/copy.json)에도 금지어가 없어야 한다 —
+        # 사이트에 안 나와도 원문에 남으면 다음 빌드에서 되살아난다.
+        for lang, copy in site.COPY.items():
+            for key, value in copy.items():
+                values = value if isinstance(value, list) else [value]
+                for text in values:
+                    for banned in FORBIDDEN_TERMS:
+                        with self.subTest(lang=lang, key=key, term=banned):
+                            self.assertNotIn(banned.lower(), text.lower())
 
     def test_play_page_explains_rules(self):
         for lang in languages.SUPPORTED:
@@ -181,6 +246,20 @@ class ContentTests(unittest.TestCase):
         for lang in languages.SUPPORTED:
             with self.subTest(lang=lang):
                 self.assertIn(site.esc(site.COPY[lang]["appText"]), TEXT[page_path(lang)])
+
+    def test_home_has_hero_steps_voice_and_journal(self):
+        for lang in languages.SUPPORTED:
+            with self.subTest(lang=lang):
+                page = Page(page_path(lang))
+                self.assertEqual(len(page.find("figure", **{"class": "hero-art"})), 1)
+                image, = page.find("img")
+                self.assertEqual((image["width"], image["height"]), ("750", "1000"))
+                self.assertTrue(image["alt"])
+                self.assertEqual(len(page.find("span", **{"class": "step-number"})), 3)
+                self.assertEqual(len(page.find("span", **{"class": "speed-meter"})), 5)
+                self.assertIn(site.esc(site.COPY[lang]["voiceTitle"]), TEXT[page_path(lang)])
+                self.assertIn(site.esc(site.COPY[lang]["voiceText"]), TEXT[page_path(lang)])
+                self.assertEqual(len(page.find("section", **{"class": "journal-card wrap"})), 1)
 
     def test_no_language_reuses_english_text(self):
         keys = [k for k in site.COPY["en"] if k not in UNTRANSLATED_OK]
@@ -267,6 +346,63 @@ class CopyRegressionTests(unittest.TestCase):
         self.assertNotIn("พี่เลี้ยง", joined)
         self.assertIn("คน", joined)
 
+    def _copy_texts(self):
+        for lang, copy in site.COPY.items():
+            for key, value in copy.items():
+                values = value if isinstance(value, list) else [value]
+                for i, text in enumerate(values):
+                    yield lang, key, i, text
+
+    def test_no_recorded_voice_claims(self):
+        # 「사람이 녹음한 실제 음성」처럼 읽히는 표현이 원문·사이트에 다시 들어오면 실패.
+        # 지금 목소리는 합성 음성이다(appText·voiceTitle 이 그렇게 안내한다).
+        for lang, key, i, text in self._copy_texts():
+            low = text.lower()
+            for bad in RECORDED_VOICE_PHRASES:
+                with self.subTest(lang=lang, key=key, i=i, phrase=bad):
+                    self.assertNotIn(bad.lower(), low)
+        joined = "\n".join(TEXT.values()).lower()
+        for bad in RECORDED_VOICE_PHRASES:
+            with self.subTest(site=True, phrase=bad):
+                self.assertNotIn(bad.lower(), joined)
+
+    def test_no_free_and_no_ads_flat_claim(self):
+        # 광고·구매 유무를 단정하는 표현이 원문·사이트에 들어오면 실패.
+        for lang, key, i, text in self._copy_texts():
+            low = text.lower()
+            for bad in NO_ADS_FREE_CLAIMS:
+                with self.subTest(lang=lang, key=key, i=i, phrase=bad):
+                    self.assertNotIn(bad.lower(), low)
+        joined = "\n".join(TEXT.values()).lower()
+        for bad in NO_ADS_FREE_CLAIMS:
+            with self.subTest(site=True, phrase=bad):
+                self.assertNotIn(bad.lower(), joined)
+
+    def test_original_title_absent_in_specific_languages(self):
+        # fr·de·id·th·vi·tr 은 원작 이름을 그 언어 표기로도 쓰지 않는다.
+        for lang, terms in FORBIDDEN_TERMS_BY_LANG.items():
+            joined = "\n".join(
+                v if isinstance(v, str) else "\n".join(v)
+                for v in site.COPY[lang].values()
+            )
+            for term in terms:
+                with self.subTest(lang=lang, term=term):
+                    self.assertNotIn(term.lower(), joined.lower())
+            for section in site.SECTIONS:
+                with self.subTest(lang=lang, section=section, where="site"):
+                    page = TEXT[page_path(lang, section)].lower()
+                    for term in terms:
+                        self.assertNotIn(term.lower(), page)
+
+    def test_no_hangeul_in_non_korean_copy(self):
+        # ko 말고 다른 언어의 본문에 한글이 섞이면 실패(언어 이름 표기 등 정당한 자리는 예외).
+        hangeul = re.compile(r"[\uac00-\ud7a3]")
+        for lang, key, i, text in self._copy_texts():
+            if lang == "ko" or (lang, key) in HANGEUL_IN_NON_KO_OK:
+                continue
+            with self.subTest(lang=lang, key=key, i=i):
+                self.assertIsNone(hangeul.search(text), f"{lang}.{key}[{i}]: {text[:60]}")
+
 
 class DiscoveryTests(unittest.TestCase):
     def test_links_alternates_and_cache_busting(self):
@@ -289,6 +425,37 @@ class DiscoveryTests(unittest.TestCase):
                             self.assertIsNotNone(real, target.path)
                             if target.path.startswith("/assets/"):
                                 self.assertTrue(target.query.startswith("v="), target.path)
+
+    def test_content_hashed_asset_urls_match_bytes(self):
+        # 12개 언어의 홈·play·journal(+404) 모든 HTML 에서 이 사이트가 직접 해시를 붙이는
+        # `/assets/…?v=해시`(sha256 앞 10자리)를 모아 실제 그 자산 바이트와 대조한다.
+        # (파일이 바뀌면 ?v= 가 따라오지 않아 옛 캐시가 남는 것을 막는다.)
+        # 키트 자산(ipe-kit.css·ipe-lang.js)은 키트 자체 버전 체계를 쓰므로 여기서 제외한다.
+        own_assets = (
+            "bloomcall.css", "language.js", "og.png", "design/schoolyard.png",
+            "apple-touch-icon.png", "favicon-32.png", "favicon.ico",
+        )
+        pattern = re.compile(r'/assets/([^"?]+)\?v=([0-9a-f]{10})(?![0-9a-f])')
+        referenced = {}  # 자산 경로 → 이번에 확인한 해시 집합
+        pages = [page_path(lang, section) for lang in languages.SUPPORTED for section in site.SECTIONS]
+        pages.append("404.html")
+        for path in pages:
+            for match in pattern.finditer(TEXT[path]):
+                name, version = match.group(1), match.group(2)
+                with self.subTest(path=path, asset=name):
+                    key = "assets/" + name
+                    self.assertIn(key, FILES, f"{path}: 없는 자산 {name}")
+                    expected = hashlib.sha256(FILES[key]).hexdigest()[:10]
+                    self.assertEqual(version, expected, f"{path}: {name} 해시 불일치")
+                referenced.setdefault(key, set()).add(version)
+        # 자기 해시를 붙이는 자산은 모든 페이지에서 같은 값이어야 한다.
+        for key, versions in referenced.items():
+            with self.subTest(asset=key):
+                self.assertEqual(len(versions), 1, f"{key}: 페이지마다 다른 해시 {versions}")
+        # 사이트가 실제로 붙이는 자산은 하나도 빠짐없이 위 대조를 거쳐야 한다.
+        for asset in own_assets:
+            with self.subTest(asset=asset):
+                self.assertIn("assets/" + asset, referenced, f"{asset} 이 어느 페이지에서도 ?v= 로 참조되지 않음")
 
     def test_og_meta_on_every_indexable_page(self):
         for path, text in TEXT.items():
@@ -447,6 +614,14 @@ class LayoutTests(unittest.TestCase):
         self.assertIn("flex: 1 0 auto;", rules["main"])
         self.assertIn("word-break: keep-all;", rules[":lang(ko) body"])
         self.assertIn("overflow-wrap: break-word;", rules["body"])
+
+    def test_cartoon_tokens_and_touch_targets(self):
+        css = (ROOT / "assets/bloomcall.css").read_text(encoding="utf-8")
+        self.assertNotIn("--warm-", css)
+        for token in ("--ink:", "--cream:", "--panel-dark:", "--bloom-soft:", "--button-light:"):
+            self.assertIn(token, css)
+        for selector in (".header-links a, .footer-links a", ".action", ".page-section a, .page .back"):
+            self.assertRegex(css, re.escape(selector) + r"[^\{]*\{[^}]*min-height: (?:4[4-9]|[5-9][0-9])px")
 
 
 if __name__ == "__main__":

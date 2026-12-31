@@ -54,7 +54,7 @@ def asset_url(name, data):
     return f"/assets/{name}?v={hashlib.sha256(data).hexdigest()[:10]}"
 
 
-def game_data(lang, copy):
+def game_data(lang, copy, artwork):
     return jsonld.script(jsonld.graph(
         seo.ORG,
         jsonld.softwareapplication(
@@ -63,7 +63,7 @@ def game_data(lang, copy):
             category="GameApplication",
             os=["iOS", "Android"],
             description=copy["description"],
-            image=BASE + "/assets/design/og.svg",
+            image=BASE + artwork["og"],
             publisher=seo.org_ref(),
             mobile=True,
             extra={"inLanguage": lang, "genre": ["Casual", "Action"]},
@@ -75,8 +75,16 @@ def facts(copy):
     return "".join(f"<li>{esc(item)}</li>" for item in (copy["round"], copy["lives"], copy["goal"]))
 
 
-def render_home(lang, copy):
-    rules = "".join(f"<li>{esc(rule)}</li>" for rule in copy["rules"])
+def render_home(lang, copy, artwork):
+    rules = "".join(
+        f'<li><span class="step-number" aria-hidden="true">{number:02}</span><p>{esc(rule)}</p></li>'
+        for number, rule in enumerate(copy["rules"], 1)
+    )
+    speeds = "".join(
+        f'<li><strong>S{pace}</strong><span class="speed-meter" aria-hidden="true">'
+        f'<i style="--pace:{pace * 20}%"></i></span></li>'
+        for pace in range(1, 6)
+    )
     return f"""<section class="hero wrap">
   <div class="hero-copy">
     <p class="tagline">{esc(copy["tagline"])}</p>
@@ -90,10 +98,33 @@ def render_home(lang, copy):
     </div>
     <p class="app-note">{esc(copy["appText"])}</p>
   </div>
-  <ul class="facts">{facts(copy)}</ul>
+  <div class="hero-visual">
+    <figure class="hero-art">
+      <img src="{artwork['schoolyard']}" width="750" height="1000" alt="{esc(copy['heroAlt'])}" fetchpriority="high">
+    </figure>
+    <ul class="facts" aria-label="{esc(copy['factsLabel'])}">{facts(copy)}</ul>
+  </div>
 </section>
-<section class="how wrap">
-  <div><h2>{esc(copy["how"])}</h2><ol>{rules}</ol></div>
+<section class="how wrap" aria-labelledby="how-title">
+  <div class="section-heading"><p class="section-kicker">01 · 02 · 03</p><h2 id="how-title">{esc(copy["how"])}</h2></div>
+  <ol>{rules}</ol>
+</section>
+<section class="voice wrap" aria-labelledby="voice-title">
+  <div class="voice-copy">
+    <p class="section-kicker">S1 · S2 · S3 · S4 · S5</p>
+    <h2 id="voice-title">{esc(copy["voiceTitle"])}</h2>
+    <p>{esc(copy["voiceText"])}</p>
+  </div>
+  <ol class="speeds" aria-label="{esc(copy['voiceTitle'])}">{speeds}</ol>
+</section>
+<section class="journal-card wrap" aria-labelledby="journal-card-title">
+  <div>
+    <p class="section-kicker">Bloom Call</p>
+    <h2 id="journal-card-title">{esc(copy["journal"])}</h2>
+    <p>{esc(copy["journalIntro"])}</p>
+    <p class="journal-empty">{esc(copy["journalEmpty"])}</p>
+  </div>
+  <a class="action" href="{route(lang, 'journal/')}">{esc(copy["journal"])}</a>
 </section>"""
 
 
@@ -141,16 +172,19 @@ def render_page(lang, section, stylesheets, scripts, artwork):
         f'<link rel="canonical" href="{url}">\n'
         + seo.alternate_links(alternate_urls(section), x_default=BASE + route("en", section))
     )
-    metadata = game_data(lang, copy) if is_home else ""
+    metadata = game_data(lang, copy, artwork) if is_home else ""
     stylesheet_tags = "\n".join(f'<link rel="stylesheet" href="{esc(path)}">' for path in stylesheets)
     lang_entry = " data-language-entry" if lang == "en" and not missing else ""
     select = langswitch.select_html(lang, lambda code: route(code, "" if missing else section))
-    content = render_home(lang, copy) if is_home else render_detail(lang, section, copy)
+    content = render_home(lang, copy, artwork) if is_home else render_detail(lang, section, copy)
     return f"""<!doctype html>
 <html lang="{lang}" dir="{langswitch.dir_for(lang)}"{lang_entry}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{artwork['favicon']}" sizes="32x32">
+<link rel="shortcut icon" href="{artwork['faviconIco']}">
+<link rel="apple-touch-icon" href="{artwork['appleTouch']}">
 <title>{esc(title)}</title>
 <meta name="description" content="{description}">
 <meta property="og:type" content="website">
@@ -169,7 +203,7 @@ def render_page(lang, section, stylesheets, scripts, artwork):
 <body>
 <header class="masthead">
   <div class="wrap">
-    <a class="wordmark" href="{route(lang)}"><span class="brand-mark" aria-hidden="true">✿</span>{esc(brand)}</a>
+    <a class="wordmark" href="{route(lang)}"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="#ff9cc4" stroke="#1d0d08" stroke-width="2"><circle cx="20" cy="9" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#c8302b" stroke="#1d0d08" stroke-width="2"/></svg></span>{esc(brand)}</a>
     <div class="header-links"><a href="{route(lang, 'journal/')}">{esc(copy["journal"])}</a>{select}</div>
   </div>
 </header>
@@ -212,7 +246,7 @@ def llms_txt(pages):
     cfg["langs"] = list(languages.SUPPORTED)
     cfg["llms"] = {
         "name": "Bloom Call",
-        "summary": "A listen-and-freeze schoolyard game by ipe studio. Walk while the caller chants, freeze when it stops, and reach the tree 100 meters ahead.",
+        "summary": "A listen-and-freeze stone-wall lane game by ipe studio. Walk while the caller chants, freeze when it stops, and reach the tree 100 meters ahead.",
         "links": [
             ["Game overview", BASE + "/"],
             ["How to play", BASE + "/play/"],
@@ -228,7 +262,18 @@ def expected_files(pages):
     css = (ROOT / "assets/bloomcall.css").read_bytes()
     script = (ROOT / "assets/language.js").read_bytes()
     og = (ROOT / "assets/design/og.svg").read_bytes()
-    artwork = {"og": asset_url("design/og.svg", og)}
+    og_png = (ROOT / "assets/og.png").read_bytes()
+    schoolyard = (ROOT / "assets/design/schoolyard.png").read_bytes()
+    apple_touch = (ROOT / "assets/apple-touch-icon.png").read_bytes()
+    favicon = (ROOT / "assets/favicon-32.png").read_bytes()
+    favicon_ico = (ROOT / "assets/favicon.ico").read_bytes()
+    artwork = {
+        "og": asset_url("og.png", og_png),
+        "schoolyard": asset_url("design/schoolyard.png", schoolyard),
+        "appleTouch": asset_url("apple-touch-icon.png", apple_touch),
+        "favicon": asset_url("favicon-32.png", favicon),
+        "faviconIco": asset_url("favicon.ico", favicon_ico),
+    }
     css_urls = (
         f"/assets/ipe-kit.css?v={ui.css_version()}",
         asset_url("bloomcall.css", css),
@@ -242,6 +287,11 @@ def expected_files(pages):
         "assets/ipe-kit.css": ui.CSS.read_bytes(),
         "assets/ipe-lang.js": langswitch.JS.read_bytes(),
         "assets/design/og.svg": og,
+        "assets/og.png": og_png,
+        "assets/design/schoolyard.png": schoolyard,
+        "assets/apple-touch-icon.png": apple_touch,
+        "assets/favicon-32.png": favicon,
+        "assets/favicon.ico": favicon_ico,
         "robots.txt": robots_txt(),
         "sitemap.xml": sitemap_xml(pages),
         "404.html": render_page("en", "404.html", css_urls, scripts, artwork),

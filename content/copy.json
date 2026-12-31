@@ -4,6 +4,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Listen, walk, freeze",
     "hero": "Walk during the call. Let go just before it ends.",
+    "heroAlt": "Cartoon children walking along a stone-wall lane toward a tree, with the caller waiting ahead.",
+    "factsLabel": "Round time, lives, and distance to the goal",
+    "voiceTitle": "Synthesized voice, five speeds",
+    "voiceText": "The caller calls out in Korean with a synthesized voice. The rhythm changes across five speeds, and the caller turns only after the call ends and a short pause.",
     "description": "While the caller turns away and calls out the bloom call, press the screen and you walk; let go and you stop. Letting go is not instant: the faster you ran, the longer you wobble (up to about 0.42 seconds), and if the caller turns and sees you moving then, you are caught. The pace changes with every call, and after a call ends the caller waits a beat, then turns around. Reach the tree 100 metres ahead to win — about 20 seconds a round, with 3 lives. Three friends walk beside you, and if you are caught you fall back 30 metres. Subtitles always show the caller’s words, so you can play without hearing a thing.",
     "round": "About 20 seconds a round",
     "lives": "3 lives",
@@ -14,7 +18,7 @@
       "Let go just before it ends to stop — the faster you ran, the longer you wobble.",
       "Keep walking and stopping until you reach the tree 100 metres ahead."
     ],
-    "playIntro": "Here is everything you need for one round on the schoolyard.",
+    "playIntro": "Here is everything you need for one round on the stone-wall lane.",
     "steps": [
       "The caller turns away and calls out in Korean. The pace can change with every call.",
       "Press the screen to walk; let go to stop. Letting go is not instant — the faster you ran, the longer you wobble (up to about 0.42 seconds).",
@@ -30,7 +34,7 @@
     "home": "Game overview",
     "soon": "Coming soon",
     "appTitle": "Getting the game",
-    "appText": "The game is free all the way through version 1.0, with no ads and no purchases. The iOS and Android app is being prepared, so there is no store link yet and the game cannot be played in the browser.",
+    "appText": "The iOS and Android app is being prepared, so there is no store link yet and the game cannot be played in the browser.",
     "missing": "This page could not be found."
   },
   "ko": {
@@ -38,6 +42,10 @@
     "subname": "Bloom Call - Listen & Freeze",
     "tagline": "듣고, 걷고, 멈추기",
     "hero": "외치는 동안 걷고, 말이 끝나기 직전에 멈추세요.",
+    "heroAlt": "돌담길을 따라 나무 쪽으로 걸어가는 아이들과 앞에서 기다리는 술래를 그린 카툰 그림.",
+    "factsLabel": "한 판 시간, 목숨, 목표 거리",
+    "voiceTitle": "합성 음성, 빠르기 5단계",
+    "voiceText": "술래가 합성 음성으로 한국어를 외칩니다. 빠르기 5단계에 따라 리듬이 달라지고, 외침이 끝나고 잠깐 쉰 뒤에 돌아봅니다.",
     "description": "술래가 등을 돌리고 「무궁화 꽃이 피었습니다」를 외치는 동안 화면을 누르면 걷고, 손을 떼면 멈춥니다. 떼도 바로 서지 않고, 빨리 달릴수록 더 휘청입니다(최대 약 0.42초). 그때 술래가 돌아보면 들킵니다. 빠르기는 외칠 때마다 달라지고, 외침이 끝나면 잠깐 뜸을 들인 뒤 돌아봅니다. 100m 앞 나무에 닿으면 성공, 한 판 20초 안팎, 목숨 3개. 친구 셋과 함께 걷고, 들키면 30m 뒤로 물러납니다. 소리를 못 들어도 술래의 말이 글자 띠로 늘 보입니다.",
     "round": "한 판 20초 안팎",
     "lives": "목숨 3개",
@@ -48,7 +56,7 @@
       "말이 끝나기 직전에 손을 떼면 멈춥니다. 빨리 달릴수록 더 휘청입니다.",
       "걷고 멈추기를 되풀이해 100m 앞 나무에 닿으면 성공입니다."
     ],
-    "playIntro": "운동장에서 한 판을 보내는 데 필요한 것을 모았어요.",
+    "playIntro": "돌담길에서 한 판을 할 때 필요한 것을 모았어요.",
     "steps": [
       "술래가 등을 돌리고 「무궁화 꽃이 피었습니다」를 외칩니다. 빠르기는 외칠 때마다 달라질 수 있습니다.",
       "화면을 누르면 걷고, 손을 떼면 멈춥니다. 떼도 바로 서지 않고, 빨리 달릴수록 더 휘청입니다(최대 약 0.42초).",
@@ -64,7 +72,7 @@
     "home": "게임 소개",
     "soon": "준비 중",
     "appTitle": "게임 받기",
-    "appText": "게임은 1.0 에서 광고와 구매 없이 끝까지 무료입니다. iOS·Android 앱을 준비하고 있어 아직 스토어 링크가 없고, 브라우저에서는 플레이할 수 없습니다.",
+    "appText": "iOS·Android 앱을 준비하고 있어 아직 스토어 링크가 없고, 브라우저에서는 플레이할 수 없습니다.",
     "missing": "페이지를 찾을 수 없어요."
   },
   "ja": {
@@ -72,6 +80,10 @@
     "subname": "Listen & Freeze",
     "tagline": "聞いて、歩いて、止まる",
     "hero": "呼んでいる間は歩く。声が終わる直前に手をはなす。",
+    "heroAlt": "石塀の小道を木へ向かって歩く子どもたちと、前方で待つ鬼を描いたカートゥーン。",
+    "factsLabel": "1ラウンドの時間、ライフ、目標までの距離",
+    "voiceTitle": "合成音声、5段階の速さ",
+    "voiceText": "鬼が合成音声で韓国語を呼びかけます。5段階の速さでリズムが変わり、呼び声が終わって短い間をおいてから振り返ります。",
     "description": "鬼が後ろを向いて「ムクゲの花が咲きました」と呼ぶ間、画面を押すと歩き、はなすと止まります。はなしてもすぐには止まらず、速く走ったほど長くよろけます（最大約0.42秒）。そのとき鬼が振り返って動いていれば見つかります。速さは呼ぶたびに変わり、呼び終わると少し間をおいて鬼が振り返ります。100メートル先の木にたどり着けば成功。1ラウンドは20秒ほど、ライフは3つ。友だち3人と一緒に歩き、見つかると30メートル後ろに下がります。音が聞こえなくても鬼の言葉が字幕でいつも出ます。",
     "round": "1ラウンド20秒ほど",
     "lives": "ライフ3つ",
@@ -82,7 +94,7 @@
       "声が終わる直前に手をはなすと止まります。速く走ったほど長くよろけます。",
       "歩いて止まるをくり返し、100メートル先の木にたどり着けば成功です。"
     ],
-    "playIntro": "校庭での1ラウンドに必要なものをまとめました。",
+    "playIntro": "石塀の小道での1ラウンドに必要なものをまとめました。",
     "steps": [
       "鬼は後ろを向いて「ムクゲの花が咲きました」と呼びます。速さは呼ぶたびに変わることがあります。",
       "画面を押すと歩き、はなすと止まります。はなしてもすぐには止まらず、速く走ったほど長くよろけます（最大約0.42秒）。",
@@ -98,7 +110,7 @@
     "home": "ゲーム紹介",
     "soon": "準備中",
     "appTitle": "ゲームを入手する",
-    "appText": "ゲームは1.0では広告も購入もなく最後まで無料です。iOS・Android アプリを準備中のため、まだストアのリンクはなく、ブラウザでは遊べません。",
+    "appText": "iOS・Android アプリを準備中のため、まだストアのリンクはなく、ブラウザでは遊べません。",
     "missing": "ページが見つかりませんでした。"
   },
   "zh-Hant": {
@@ -106,6 +118,10 @@
     "subname": "Listen & Freeze",
     "tagline": "聽、走、停",
     "hero": "呼喊期間往前走，話聲結束前就放手。",
+    "heroAlt": "卡通插圖：孩子們沿著石牆小路走向大樹，鬼在前方等著。",
+    "factsLabel": "每回合時間、生命數與目標距離",
+    "voiceTitle": "合成語音，五種速度",
+    "voiceText": "鬼以合成語音用韓語呼喊。五種速度會改變節奏，鬼會等呼喊結束並停頓一下才回頭。",
     "description": "鬼背對著你喊出「無窮花開花了」，喊的期間按住畫面就會前進，放手就停下。放手不會馬上停住，跑得越快搖得越久（最多約 0.42 秒），那時鬼回頭看到你在動就會被發現。速度每次呼喊都不一樣，喊完之後鬼會停一下再回頭。走到前方 100 公尺的樹就算成功，一回合約 20 秒，有 3 條命。三個朋友陪你一起走，被發現就後退 30 公尺。就算聽不見聲音，鬼的話也會一直以字幕帶顯示。",
     "round": "一回合約 20 秒",
     "lives": "3 條命",
@@ -116,7 +132,7 @@
       "話聲結束前放手就會停下。跑得越快搖得越久。",
       "反覆地走與停，走到前方 100 公尺的樹就算成功。"
     ],
-    "playIntro": "在校園裡玩一回合所需的資訊都在這裡。",
+    "playIntro": "在石牆小路上玩一回合所需的資訊都在這裡。",
     "steps": [
       "鬼背對著你喊出「無窮花開花了」。速度每次呼喊都可能不同。",
       "按住畫面就會前進，放手就停下。放手不會馬上停住，跑得越快搖得越久（最多約 0.42 秒）。",
@@ -132,15 +148,19 @@
     "home": "遊戲介紹",
     "soon": "準備中",
     "appTitle": "取得遊戲",
-    "appText": "遊戲在 1.0 版從頭到尾免費，沒有廣告也沒有購買。iOS 與 Android 應用程式正在準備中，目前還沒有商店連結，也無法在瀏覽器裡遊玩。",
+    "appText": "iOS 與 Android 應用程式正在準備中，目前還沒有商店連結，也無法在瀏覽器裡遊玩。",
     "missing": "找不到這個頁面。"
   },
   "es": {
     "name": "Bloom Call",
     "subname": "Listen & Freeze",
-    "tagline": "Escucha, camina, congelate",
+    "tagline": "Escucha, camina, congélate",
     "hero": "Camina mientras llama. Suelta la pantalla justo antes de que acabe.",
-    "description": "El que la liga se da la vuelta y lanza la llamada de la flor. Mientras llama, mantén pulsada la pantalla para caminar y suelta para parar. Al soltar no te paras al instante: cuanto más rápido corriste, más tiempo te tambaleas (hasta unos 0.42 segundos), y si se gira y te ve moviéndote entonces, te descubre. El ritmo cambia en cada llamada y, al acabar, espera un instante y luego se gira. Llega al árbol a 100 metros para ganar: unos 20 segundos por ronda, con 3 vidas. Tres amigos caminan contigo y, si te descubren, retrocedes 30 metros. Los subtítulos muestran siempre lo que dice, así que puedes jugar sin oír nada.",
+    "heroAlt": "Ilustración de niños que caminan por un sendero junto a un muro de piedra hacia un árbol, donde espera quien la liga.",
+    "factsLabel": "Duración de la ronda, vidas y distancia hasta la meta",
+    "voiceTitle": "Voz sintética, cinco velocidades",
+    "voiceText": "Quien la liga lanza la llamada en coreano con una voz sintética. El ritmo cambia entre cinco velocidades y se gira solo después de que la llamada termina y pasa una breve pausa.",
+    "description": "El que la liga se da la vuelta y lanza la llamada de la flor. Mientras llama, mantén pulsada la pantalla para caminar y suelta para parar. Al soltar no te paras al instante: cuanto más rápido corriste, más tiempo te tambaleas (hasta unos 0,42 segundos), y si se gira y te ve moviéndote entonces, te descubre. El ritmo cambia en cada llamada y, al acabar, espera un instante y luego se gira. Llega al árbol a 100 metros para ganar: unos 20 segundos por ronda, con 3 vidas. Tres amigos caminan contigo y, si te descubren, retrocedes 30 metros. Los subtítulos muestran siempre lo que dice, así que puedes jugar sin oír nada.",
     "round": "Unos 20 segundos por ronda",
     "lives": "3 vidas",
     "goal": "100 metros hasta el árbol",
@@ -150,10 +170,10 @@
       "Suelta justo antes de que acabe para parar: cuanto más rápido corriste, más te tambaleas.",
       "Repite caminar y parar hasta llegar al árbol a 100 metros."
     ],
-    "playIntro": "Aquí tienes todo lo necesario para una ronda en el patio.",
+    "playIntro": "Aquí tienes todo lo necesario para una ronda en el sendero junto al muro de piedra.",
     "steps": [
       "El que la liga se da la vuelta y llama en coreano. El ritmo puede cambiar en cada llamada.",
-      "Mantén pulsada la pantalla para caminar; suelta para parar. Al soltar no te paras al instante: cuanto más rápido corriste, más te tambaleas (hasta unos 0.42 segundos).",
+      "Mantén pulsada la pantalla para caminar; suelta para parar. Al soltar no te paras al instante: cuanto más rápido corriste, más te tambaleas (hasta unos 0,42 segundos).",
       "Cuando la llamada acaba, espera un instante y se gira. Si te mueves en ese momento, te descubre.",
       "Llega al árbol a 100 metros para ganar. Una ronda dura unos 20 segundos y no hace falta llegar en una sola llamada.",
       "Tienes 3 vidas. Si te descubren, retrocedes 30 metros; si se acaba el tiempo, vuelves a empezar la misma ronda desde 0 metros. Si pierdes las tres, el juego termina. Los amigos atrapados se sientan en el banco."
@@ -166,7 +186,7 @@
     "home": "Resumen del juego",
     "soon": "Próximamente",
     "appTitle": "Conseguir el juego",
-    "appText": "El juego es gratis de principio a fin en la versión 1.0, sin anuncios ni compras. La aplicación para iOS y Android está en preparación, así que aún no hay enlace a la tienda y no se puede jugar en el navegador.",
+    "appText": "La aplicación para iOS y Android está en preparación, así que aún no hay enlace a la tienda y no se puede jugar en el navegador.",
     "missing": "No se encontró esta página."
   },
   "pt-BR": {
@@ -174,6 +194,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Ouça, ande, congele",
     "hero": "Ande enquanto a chamada vai. Solte logo antes de ela acabar.",
+    "heroAlt": "Ilustração de crianças caminhando por uma trilha ao lado de um muro de pedra em direção a uma árvore, onde quem comanda espera.",
+    "factsLabel": "Duração da rodada, vidas e distância até o objetivo",
+    "voiceTitle": "Voz sintetizada, cinco velocidades",
+    "voiceText": "Quem comanda faz a chamada em coreano com voz sintetizada. O ritmo muda entre cinco velocidades, e a pessoa se vira só depois que a chamada termina e há uma breve pausa.",
     "description": "Quem comanda vira de costas e lança a chamada da flor. Enquanto chama, segure a tela para andar e solte para parar. Ao soltar você não para na hora: quanto mais rápido correu, mais tempo cambaleia (até cerca de 0,42 segundo), e se ela se virar e ver você se mexendo naquele momento, é pego. O ritmo muda a cada chamada e, ao terminar, ela espera um instante e depois se vira. Chegue à árvore a 100 metros para vencer: cerca de 20 segundos por rodada, com 3 vidas. Três amigos andam ao seu lado e, se você for pego, recua 30 metros. As legendas mostram sempre o que ela diz, então dá para jogar mesmo sem ouvir nada.",
     "round": "Cerca de 20 segundos por rodada",
     "lives": "3 vidas",
@@ -184,7 +208,7 @@
       "Solte logo antes de ela acabar para parar: quanto mais rápido correu, mais cambaleia.",
       "Repita andar e parar até chegar à árvore a 100 metros."
     ],
-    "playIntro": "Aqui está tudo o que você precisa para uma rodada no pátio.",
+    "playIntro": "Aqui está tudo o que você precisa para uma rodada no caminho ao lado do muro de pedra.",
     "steps": [
       "Quem comanda vira de costas e chama em coreano. O ritmo pode mudar a cada chamada.",
       "Segure a tela para andar; solte para parar. Ao soltar você não para na hora: quanto mais rápido correu, mais cambaleia (até cerca de 0,42 segundo).",
@@ -200,7 +224,7 @@
     "home": "Visão geral do jogo",
     "soon": "Em breve",
     "appTitle": "Baixar o jogo",
-    "appText": "O jogo é grátis do começo ao fim na versão 1.0, sem anúncios e sem compras. O app para iOS e Android está em preparação, então ainda não há link da loja e não dá para jogar no navegador.",
+    "appText": "O app para iOS e Android está em preparação, então ainda não há link da loja e não dá para jogar no navegador.",
     "missing": "Não foi possível encontrar esta página."
   },
   "fr": {
@@ -208,6 +232,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Écoute, avance, fige-toi",
     "hero": "Avance tant que l'appel dure. Lâche juste avant qu'il finisse.",
+    "heroAlt": "Illustration d’enfants avançant le long d’un chemin bordé d’un mur de pierre vers un arbre, où le meneur les attend.",
+    "factsLabel": "Durée d’une manche, vies et distance jusqu’à l’objectif",
+    "voiceTitle": "Voix synthétique, cinq vitesses",
+    "voiceText": "Le meneur lance l’appel en coréen avec une voix synthétique. Le rythme varie selon cinq vitesses, et il se retourne seulement après la fin de l’appel et une courte pause.",
     "description": "Le meneur tourne le dos et lance l'appel de la fleur. Pendant qu'il appelle, maintiens l'écran pour avancer et lâche pour t'arrêter. En lâchant, tu ne t'arrêtes pas net : plus tu as couru vite, plus tu vacilles longtemps (jusqu'à environ 0,42 seconde), et s'il se retourne et te voit bouger à ce moment-là, tu es repéré. Le rythme change à chaque appel et, à la fin, il marque un temps puis se retourne. Atteins l'arbre à 100 mètres pour gagner : environ 20 secondes par manche, avec 3 vies. Trois amis avancent à tes côtés et, si tu es repéré, tu recules de 30 mètres. Les sous-titres affichent toujours ses paroles, donc on peut jouer sans rien entendre.",
     "round": "Environ 20 secondes par manche",
     "lives": "3 vies",
@@ -218,7 +246,7 @@
       "Lâche juste avant la fin pour t'arrêter : plus tu as couru vite, plus tu vacilles.",
       "Répète avancer et t'arrêter jusqu'à l'arbre à 100 mètres."
     ],
-    "playIntro": "Voici tout ce qu'il faut pour une manche dans la cour.",
+    "playIntro": "Voici tout ce qu’il faut pour une manche sur le chemin longeant le mur de pierre.",
     "steps": [
       "Le meneur tourne le dos et appelle en coréen. Le rythme peut changer à chaque appel.",
       "Maintiens l'écran pour avancer ; lâche pour t'arrêter. En lâchant, tu ne t'arrêtes pas net : plus tu as couru vite, plus tu vacilles longtemps (jusqu'à environ 0,42 seconde).",
@@ -234,7 +262,7 @@
     "home": "Présentation du jeu",
     "soon": "Bientôt disponible",
     "appTitle": "Obtenir le jeu",
-    "appText": "Le jeu est gratuit de bout en bout en version 1.0, sans publicité ni achat. L'application iOS et Android est en préparation : il n'y a pas encore de lien vers la boutique et le jeu ne se joue pas dans le navigateur.",
+    "appText": "L'application iOS et Android est en préparation : il n'y a pas encore de lien vers la boutique et le jeu ne se joue pas dans le navigateur.",
     "missing": "Cette page est introuvable."
   },
   "de": {
@@ -242,6 +270,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Hören, gehen, erstarren",
     "hero": "Geh, solange der Ruf läuft. Lass kurz vor dem Ende los.",
+    "heroAlt": "Cartoon: Kinder gehen einen Weg an einer Steinmauer entlang auf einen Baum zu, an dem der Fänger wartet.",
+    "factsLabel": "Rundendauer, Leben und Entfernung bis zum Ziel",
+    "voiceTitle": "Synthetische Stimme, fünf Tempi",
+    "voiceText": "Der Fänger ruft auf Koreanisch mit einer synthetischen Stimme. Fünf Tempi verändern den Rhythmus; er dreht sich erst um, wenn der Ruf endet und eine kurze Pause vergeht.",
     "description": "Der Fänger dreht dir den Rücken zu und ruft den Blumenruf. Solange gerufen wird, hältst du den Bildschirm gedrückt und gehst; lässt du los, bleibst du stehen. Loslassen stoppt dich nicht sofort: Je schneller du gelaufen bist, desto länger schwankst du (bis etwa 0,42 Sekunden), und wenn er sich dann umdreht und dich in Bewegung sieht, wirst du erwischt. Das Tempo ändert sich mit jedem Ruf, und wenn ein Ruf endet, wartet er einen Moment und dreht sich dann um. Erreiche den Baum in 100 Metern, um zu gewinnen: etwa 20 Sekunden pro Runde, mit 3 Leben. Drei Freunde gehen neben dir, und wirst du erwischt, gehst du 30 Meter zurück. Untertitel zeigen immer seine Worte, also kannst du auch ohne Ton spielen.",
     "round": "Etwa 20 Sekunden pro Runde",
     "lives": "3 Leben",
@@ -252,7 +284,7 @@
       "Lass kurz vor dem Ende los, um zu stoppen: Je schneller du gelaufen bist, desto länger schwankst du.",
       "Wiederhole Gehen und Stehen, bis du den Baum in 100 Metern erreichst."
     ],
-    "playIntro": "Hier findest du alles für eine Runde auf dem Schulhof.",
+    "playIntro": "Hier findest du alles für eine Runde auf dem Weg an der Steinmauer.",
     "steps": [
       "Der Fänger dreht dir den Rücken zu und ruft auf Koreanisch. Das Tempo kann sich mit jedem Ruf ändern.",
       "Halte den Bildschirm gedrückt, um zu gehen; lass los, um zu stoppen. Loslassen stoppt dich nicht sofort: Je schneller du gelaufen bist, desto länger schwankst du (bis etwa 0,42 Sekunden).",
@@ -268,7 +300,7 @@
     "home": "Spielübersicht",
     "soon": "Demnächst",
     "appTitle": "Das Spiel erhalten",
-    "appText": "Das Spiel ist in Version 1.0 durchgehend kostenlos, ohne Werbung und ohne Käufe. Die App für iOS und Android wird vorbereitet, daher gibt es noch keinen Store-Link und das Spiel lässt sich nicht im Browser spielen.",
+    "appText": "Die App für iOS und Android wird vorbereitet, daher gibt es noch keinen Store-Link und das Spiel lässt sich nicht im Browser spielen.",
     "missing": "Diese Seite wurde nicht gefunden."
   },
   "id": {
@@ -276,6 +308,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Dengar, jalan, berhenti",
     "hero": "Jalan selama seruan berlangsung. Lepaskan tepat sebelum berakhir.",
+    "heroAlt": "Ilustrasi kartun anak-anak berjalan di sepanjang jalan setapak berdinding batu menuju pohon, tempat Si penjaga menunggu.",
+    "factsLabel": "Durasi ronde, nyawa, dan jarak ke sasaran",
+    "voiceTitle": "Suara sintetis, lima kecepatan",
+    "voiceText": "Si penjaga menyerukan panggilan dalam bahasa Korea dengan suara sintetis. Ritme berubah di lima kecepatan, dan ia menoleh hanya setelah seruan berakhir serta jeda singkat.",
     "description": "Si penjaga membelakangi dan menyerukan seruan bunga. Selama ia menyerukan, tahan layar untuk berjalan dan lepaskan untuk berhenti. Melepas tidak langsung menghentikanmu: makin cepat kamu berlari, makin lama kamu terhuyung (hingga sekitar 0,42 detik), dan kalau ia menoleh dan melihatmu bergerak saat itu, kamu tertangkap. Temponya berubah tiap seruan, dan setelah seruan selesai ia menunggu sebentar lalu menoleh. Capai pohon di 100 meter untuk menang: sekitar 20 detik per ronde, dengan 3 nyawa. Tiga teman berjalan di sisimu, dan jika kamu tertangkap kamu mundur 30 meter. Teks di layar selalu menampilkan ucapannya, jadi kamu bisa bermain walau tak mendengar suara.",
     "round": "Sekitar 20 detik per ronde",
     "lives": "3 nyawa",
@@ -286,7 +322,7 @@
       "Lepaskan tepat sebelum berakhir untuk berhenti: makin cepat kamu berlari, makin lama kamu terhuyung.",
       "Ulangi berjalan dan berhenti sampai mencapai pohon di 100 meter."
     ],
-    "playIntro": "Inilah semua yang kamu butuhkan untuk satu ronde di halaman.",
+    "playIntro": "Inilah semua yang kamu butuhkan untuk satu ronde di jalan setapak berdinding batu.",
     "steps": [
       "Si penjaga membelakangi dan menyerukan dalam bahasa Korea. Tempo bisa berubah tiap seruan.",
       "Tahan layar untuk berjalan; lepaskan untuk berhenti. Melepas tidak langsung menghentikanmu: makin cepat kamu berlari, makin lama kamu terhuyung (hingga sekitar 0,42 detik).",
@@ -302,7 +338,7 @@
     "home": "Ringkasan game",
     "soon": "Segera hadir",
     "appTitle": "Mendapatkan game",
-    "appText": "Game ini gratis sepenuhnya di versi 1.0, tanpa iklan dan tanpa pembelian. Aplikasi iOS dan Android sedang disiapkan, jadi belum ada tautan toko dan game belum bisa dimainkan di peramban.",
+    "appText": "Aplikasi iOS dan Android sedang disiapkan, jadi belum ada tautan toko dan game belum bisa dimainkan di peramban.",
     "missing": "Halaman ini tidak dapat ditemukan."
   },
   "th": {
@@ -310,7 +346,11 @@
     "subname": "Listen & Freeze",
     "tagline": "ฟัง เดิน หยุดนิ่ง",
     "hero": "เดินตอนที่เขากำลังเรียก หยุดตอนก่อนเสียงจะจบ",
-    "description": "คนหันหลังให้แล้วร้อง 「무궁화 꽃이 피었습니다」 ระหว่างที่เขาร้อง ให้กดหน้าจอไว้เพื่อเดิน แล้วปล่อยเพื่อหยุด การปล่อยไม่ได้หยุดทันที ยิ่งวิ่งเร็วยิ่งโซซัดโซเซนานขึ้น (สูงสุดราว 0.42 วินาที) ถ้าตอนนั้นเขาหันมาเห็นว่าขยับอยู่จะโดนจับ จังหวะจะต่างกันทุกครั้งที่เรียก และเมื่อเรียกจบ เขาจะหยุดชั่วครู่ก่อนหันกลับมา เดินไปให้ถึงต้นไม้ข้างหน้า 100 เมตรจึงจะชนะ หนึ่งตาราว 20 วินาที มี 3 ชีวิต เพื่อนสามคนเดินไปด้วย ถ้าโดนจับจะถอยหลัง 30 เมตร ถ้าได้ยินเสียงไม่ชัด คำพูดของเขาจะขึ้นเป็นแถบข้อความเสมอ",
+    "heroAlt": "ภาพการ์ตูนเด็ก ๆ เดินตามทางเลียบกำแพงหินไปทางต้นไม้ โดยมีคนหันหลังรออยู่ข้างหน้า",
+    "factsLabel": "เวลาต่อตา จำนวนชีวิต และระยะทางถึงเป้าหมาย",
+    "voiceTitle": "เสียงสังเคราะห์ 5 ระดับความเร็ว",
+    "voiceText": "คนหันหลังร้องเรียกเป็นภาษาเกาหลีด้วยเสียงสังเคราะห์ จังหวะเปลี่ยนตามความเร็ว 5 ระดับ และเขาจะหันกลับมาหลังเสียงจบและหยุดสั้น ๆ",
+    "description": "คนหันหลังให้แล้วร้องเรียกเป็นภาษาเกาหลี ระหว่างที่เขาร้อง ให้กดหน้าจอไว้เพื่อเดิน แล้วปล่อยเพื่อหยุด การปล่อยไม่ได้หยุดทันที ยิ่งวิ่งเร็วยิ่งโซซัดโซเซนานขึ้น (สูงสุดราว 0.42 วินาที) ถ้าตอนนั้นเขาหันมาเห็นว่าขยับอยู่จะโดนจับ จังหวะจะต่างกันทุกครั้งที่เรียก และเมื่อเรียกจบ เขาจะหยุดชั่วครู่ก่อนหันกลับมา เดินไปให้ถึงต้นไม้ข้างหน้า 100 เมตรจึงจะชนะ หนึ่งตาราว 20 วินาที มี 3 ชีวิต เพื่อนสามคนเดินไปด้วย ถ้าโดนจับจะถอยหลัง 30 เมตร ถ้าได้ยินเสียงไม่ชัด คำพูดของเขาจะขึ้นเป็นแถบข้อความเสมอ",
     "round": "หนึ่งตาราว 20 วินาที",
     "lives": "3 ชีวิต",
     "goal": "ถึงต้นไม้ 100 เมตร",
@@ -320,9 +360,9 @@
       "ปล่อยก่อนเสียงจะจบเพื่อหยุด ยิ่งวิ่งเร็วยิ่งโซซัดโซเซนาน",
       "เดินและหยุดสลับกันไปจนถึงต้นไม้ข้างหน้า 100 เมตร"
     ],
-    "playIntro": "นี่คือทุกอย่างที่ต้องรู้สำหรับหนึ่งตาในสนามโรงเรียน",
+    "playIntro": "นี่คือทุกอย่างที่ต้องรู้สำหรับหนึ่งตาบนทางเลียบกำแพงหิน",
     "steps": [
-      "คนหันหลังให้แล้วร้อง 「무궁화 꽃이 피었습니다」 เป็นภาษาเกาหลี จังหวะอาจต่างกันทุกครั้งที่เรียก",
+      "คนหันหลังให้แล้วร้องเรียกเป็นภาษาเกาหลี จังหวะอาจต่างกันทุกครั้งที่เรียก",
       "กดหน้าจอไว้เพื่อเดิน ปล่อยเพื่อหยุด การปล่อยไม่ได้หยุดทันที ยิ่งวิ่งเร็วยิ่งโซซัดโซเซนาน (สูงสุดราว 0.42 วินาที)",
       "เมื่อเรียกจบ เขาจะหยุดชั่วครู่แล้วหันกลับมา ถ้าขยับตอนนั้นจะโดนจับ",
       "ไปถึงต้นไม้ข้างหน้า 100 เมตรจึงจะชนะ หนึ่งตาราว 20 วินาที และไม่จำเป็นต้องไปถึงในครั้งเดียว",
@@ -336,7 +376,7 @@
     "home": "ภาพรวมเกม",
     "soon": "เร็ว ๆ นี้",
     "appTitle": "รับเกม",
-    "appText": "เกมเล่นฟรีตลอดทั้งเกมในเวอร์ชัน 1.0 ไม่มีโฆษณาและไม่มีการซื้อ แอป iOS และ Android กำลังเตรียมอยู่ จึงยังไม่มีลิงก์ร้านค้าและเล่นในเบราว์เซอร์ไม่ได้",
+    "appText": "แอป iOS และ Android กำลังเตรียมอยู่ จึงยังไม่มีลิงก์ร้านค้าและเล่นในเบราว์เซอร์ไม่ได้",
     "missing": "ไม่พบหน้านี้"
   },
   "vi": {
@@ -344,6 +384,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Nghe, bước, đứng yên",
     "hero": "Bước trong lúc tiếng gọi vang lên. Nhả ra ngay trước khi nó dứt.",
+    "heroAlt": "Tranh hoạt hình các bạn nhỏ đi dọc con đường ven tường đá về phía cái cây.",
+    "factsLabel": "Lượt chơi, số mạng và quãng đường tới đích",
+    "voiceTitle": "Giọng tổng hợp, năm mức tốc độ",
+    "voiceText": "Nghe giọng tổng hợp đọc lời gọi tiếng Hàn. Nhịp thay đổi theo năm mức tốc độ, và người ấy chỉ quay lại sau khi giọng nói kết thúc và có một khoảng dừng ngắn.",
     "description": "Người bắt quay lưng lại và cất tiếng gọi về bông hoa. Trong lúc người ấy gọi, giữ màn hình để bước và nhả ra để dừng. Nhả ra không dừng ngay: bạn càng chạy nhanh thì càng lảo đảo lâu (tối đa khoảng 0,42 giây), và nếu lúc đó người ấy quay lại thấy bạn đang cử động thì bạn bị bắt. Nhịp gọi thay đổi mỗi lần, và khi tiếng gọi dứt, người ấy chờ một nhịp rồi mới quay lại. Đi tới cái cây cách 100 mét là thắng: mỗi lượt khoảng 20 giây, với 3 mạng. Ba người bạn cùng bước bên cạnh, và nếu bạn bị bắt thì lùi lại 30 mét. Phụ đề luôn hiện lời của người ấy, nên không nghe được vẫn chơi được.",
     "round": "Mỗi lượt khoảng 20 giây",
     "lives": "3 mạng",
@@ -354,7 +398,7 @@
       "Nhả ra ngay trước khi nó dứt để dừng: càng chạy nhanh càng lảo đảo lâu.",
       "Lặp lại bước và dừng cho tới khi tới cái cây cách 100 mét."
     ],
-    "playIntro": "Đây là tất cả những gì bạn cần cho một lượt ở sân trường.",
+    "playIntro": "Đây là tất cả những gì bạn cần cho một lượt trên con đường ven tường đá.",
     "steps": [
       "Người bắt quay lưng và gọi bằng tiếng Hàn. Nhịp gọi có thể khác nhau mỗi lần.",
       "Giữ màn hình để bước; nhả ra để dừng. Nhả ra không dừng ngay: bạn càng chạy nhanh thì càng lảo đảo lâu (tối đa khoảng 0,42 giây).",
@@ -370,7 +414,7 @@
     "home": "Tổng quan trò chơi",
     "soon": "Sắp ra mắt",
     "appTitle": "Tải trò chơi",
-    "appText": "Trò chơi miễn phí trọn vẹn ở phiên bản 1.0, không quảng cáo và không mua trong ứng dụng. Ứng dụng iOS và Android đang được chuẩn bị, nên chưa có liên kết cửa hàng và chưa chơi được trên trình duyệt.",
+    "appText": "Ứng dụng iOS và Android đang được chuẩn bị, nên chưa có liên kết cửa hàng và chưa chơi được trên trình duyệt.",
     "missing": "Không tìm thấy trang này."
   },
   "tr": {
@@ -378,6 +422,10 @@
     "subname": "Listen & Freeze",
     "tagline": "Dinle, yürü, don",
     "hero": "Sesleniş sürerken yürü. Bitmeden hemen önce elini bırak.",
+    "heroAlt": "Taş duvarlı yolda ağaca doğru yürüyen çocukları ve önde bekleyen ebeyi gösteren çizim.",
+    "factsLabel": "Tur süresi, can sayısı ve hedefe uzaklık",
+    "voiceTitle": "Sentetik ses, beş hız",
+    "voiceText": "Ebe, Korece seslenişi sentetik sesle haykırır. Ritim beş hızda değişir ve ebe ancak sesleniş bitip kısa bir duraklama geçtikten sonra döner.",
     "description": "Ebe sırtını döner ve çiçek seslenişini haykırır. O seslenirken ekranı basılı tutarak yürür, bırakınca durursun. Bırakmak seni hemen durdurmaz: ne kadar hızlı koştuysan o kadar uzun sallanırsın (yaklaşık 0,42 saniyeye kadar) ve o an dönüp seni hareket ederken görürse yakalanırsın. Tempo her seslenişte değişir ve sesleniş bitince ebe bir an bekleyip dönüp bakar. 100 metre ilerideki ağaca ulaşırsan kazanırsın: tur başına yaklaşık 20 saniye, 3 canla. Üç arkadaş yanında yürür ve yakalanırsan 30 metre geri gidersin. Sözler her zaman altyazı olarak görünür, bu yüzden hiç duymasan da oynayabilirsin.",
     "round": "Tur başına yaklaşık 20 saniye",
     "lives": "3 can",
@@ -388,7 +436,7 @@
       "Bitmeden hemen önce bırakıp dur: ne kadar hızlı koştuysan o kadar sallanırsın.",
       "100 metre ilerideki ağaca varana kadar yürüyüp durmayı yinele."
     ],
-    "playIntro": "Okul bahçesinde bir tur için gereken her şey burada.",
+    "playIntro": "Taş duvarlı yolda bir tur için gereken her şey burada.",
     "steps": [
       "Ebe sırtını döner ve Korece seslenir. Tempo her seslenişte değişebilir.",
       "Yürümek için ekranı basılı tut; durmak için bırak. Bırakmak seni hemen durdurmaz: ne kadar hızlı koştuysan o kadar sallanırsın (yaklaşık 0,42 saniyeye kadar).",
@@ -404,7 +452,7 @@
     "home": "Oyun özeti",
     "soon": "Yakında",
     "appTitle": "Oyunu edinme",
-    "appText": "Oyun 1.0 sürümünde baştan sona ücretsizdir; reklam ve satın alma yoktur. iOS ve Android uygulaması hazırlanıyor; bu yüzden henüz mağaza bağlantısı yok ve oyun tarayıcıda oynanamıyor.",
+    "appText": "iOS ve Android uygulaması hazırlanıyor; bu yüzden henüz mağaza bağlantısı yok ve oyun tarayıcıda oynanamıyor.",
     "missing": "Bu sayfa bulunamadı."
   }
 }
